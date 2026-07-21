@@ -1,0 +1,4748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaFill - Smart Water Tank Dashboard & Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+/* AquaFill Premium Smart Home Application Stylesheet
+   Designed by: Antigravity Team
+   Theme: Bright + Cinematic Premium
+*/
+
+:root {
+  /* Brand Core Colors */
+  --color-crystal-white: #FFFFFF;
+  --color-ocean-blue: #0066FF;
+  --color-aqua-blue: #0EA5E9;
+  --color-sky-blue: #E0F2FE;
+  --color-cyan: #06B6D4;
+
+  /* Accent Colors */
+  --color-fresh-green: #10B981;
+  --color-soft-gold: #F59E0B;
+  --color-alert-red: #EF4444;
+
+  /* Neutrals (Bright Mode base) */
+  --color-slate-50: #F8FAFC;
+  --color-slate-100: #F1F5F9;
+  --color-slate-200: #E2E8F0;
+  --color-slate-300: #CBD5E1;
+  --color-slate-400: #94A3B8;
+  --color-slate-500: #64748B;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1E293B;
+  --color-slate-900: #0F172A;
+
+  /* Fonts */
+  --font-headings: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 102, 255, 0.04);
+  --shadow-md: 0 12px 24px rgba(0, 102, 255, 0.08);
+  --shadow-lg: 0 24px 48px rgba(0, 102, 255, 0.14);
+  --shadow-glass: 0 8px 32px 0 rgba(14, 165, 233, 0.12);
+  --border-glass: 1px solid rgba(255, 255, 255, 0.6);
+
+  /* Spacing */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-full: 9999px;
+  
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Cinematic Theme Variables Override (triggered dynamically) */
+body.cinematic-mode {
+  --color-slate-50: #E0F7FA;
+  --color-slate-100: #B2EBF2;
+  --color-slate-200: #80DEEA;
+  --color-sky-blue: #E0F2FE;
+  --shadow-lg: 0 24px 48px rgba(14, 165, 233, 0.25);
+  background: radial-gradient(circle at 80% 20%, #E0F2FE 0%, #FFFFFF 60%, #E0F7FA 100%);
+}
+
+/* Reset & Workspace base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #F6F9FC;
+  color: var(--color-slate-800);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: var(--font-headings);
+  font-weight: 600;
+  color: var(--color-slate-900);
+}
+
+/* ---------------------------------------------------- */
+/* Shell Layout */
+/* ---------------------------------------------------- */
+
+.figma-workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.figma-header {
+  height: 65px;
+  background-color: var(--color-crystal-white);
+  border-bottom: 1px solid var(--color-slate-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--color-sky-blue), var(--color-crystal-white));
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  border: var(--border-glass);
+}
+
+.logo-icon {
+  animation: logo-ripple 3s infinite ease-in-out;
+}
+
+@keyframes logo-ripple {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.05); }
+}
+
+.logo-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-ocean-blue);
+  letter-spacing: -0.5px;
+  display: block;
+}
+
+.logo-subtitle {
+  font-size: 0.72rem;
+  color: var(--color-slate-500);
+  font-weight: 500;
+  display: block;
+  margin-top: -2px;
+}
+
+.header-center-info {
+  display: flex;
+  gap: 8px;
+}
+
+.badge {
+  padding: 5px 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+}
+
+.badge-primary {
+  background-color: var(--color-sky-blue);
+  color: var(--color-ocean-blue);
+}
+
+.badge-success {
+  background-color: #E6FDF5;
+  color: var(--color-fresh-green);
+}
+
+.badge-accent {
+  background-color: #FFFBEB;
+  color: var(--color-soft-gold);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-btn {
+  background-color: var(--color-slate-100);
+  border: 1px solid var(--color-slate-200);
+  color: var(--color-slate-700);
+  padding: 8px 14px;
+  font-family: var(--font-headings);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-normal);
+}
+
+.header-btn:hover {
+  background-color: var(--color-slate-200);
+}
+
+.header-btn.active {
+  background-color: var(--color-ocean-blue);
+  color: var(--color-crystal-white);
+  border-color: var(--color-ocean-blue);
+}
+
+.workspace-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------- */
+/* Sidebar */
+/* ---------------------------------------------------- */
+
+.figma-sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--color-crystal-white);
+  border-right: 1px solid var(--color-slate-200);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px;
+  overflow-y: auto;
+}
+
+.sidebar-section {
+  margin-bottom: 24px;
+}
+
+.sidebar-section h3 {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--color-slate-400);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  padding-left: 8px;
+}
+
+.nav-links {
+  list-style: none;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  color: var(--color-slate-600);
+  text-decoration: none;
+  font-family: var(--font-headings);
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-normal);
+}
+
+.nav-link:hover {
+  background-color: var(--color-slate-100);
+  color: var(--color-slate-900);
+}
+
+.nav-link.active {
+  background-color: var(--color-sky-blue);
+  color: var(--color-ocean-blue);
+}
+
+.flex-grow {
+  flex-grow: 1;
+}
+
+.designer-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-slate-200);
+}
+
+.designer-profile .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--color-ocean-blue);
+  color: var(--color-crystal-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.82rem;
+  font-family: var(--font-headings);
+}
+
+.designer-profile .info .name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-slate-800);
+}
+
+.designer-profile .info .role {
+  font-size: 0.7rem;
+  color: var(--color-slate-400);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------- */
+/* Inspector Spec Panel */
+/* ---------------------------------------------------- */
+
+.inspector-panel {
+  background-color: var(--color-slate-50);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  font-size: 0.78rem;
+}
+
+.empty-inspector-text {
+  color: var(--color-slate-400);
+  text-align: center;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.inspector-header {
+  font-weight: 800;
+  font-family: var(--font-headings);
+  color: var(--color-slate-800);
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--color-slate-200);
+  padding-bottom: 6px;
+}
+
+.spec-property-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.spec-prop-label {
+  color: var(--color-slate-400);
+}
+
+.spec-prop-value {
+  font-weight: 600;
+  color: var(--color-slate-700);
+  font-family: monospace;
+}
+
+.spec-code-block {
+  background-color: var(--color-slate-900);
+  color: #38BDF8;
+  padding: 8px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.7rem;
+  margin-top: 8px;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* ---------------------------------------------------- */
+/* Main Canvas Workspace Content tabs */
+/* ---------------------------------------------------- */
+
+.figma-canvas {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+  background: radial-gradient(circle at 10% 20%, rgba(224, 242, 254, 0.3) 0%, rgba(255, 255, 255, 0.4) 90%);
+}
+
+.canvas-tab-content {
+  display: none;
+  padding: 24px;
+}
+
+.canvas-tab-content.active {
+  display: block;
+}
+
+/* ---------------------------------------------------- */
+/* SECTION 1: Interactive Prototype Mode */
+/* ---------------------------------------------------- */
+
+.simulator-layout {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.device-frame-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Smartphone Mockup */
+.phone-case {
+  width: 380px;
+  height: 780px;
+  background-color: var(--color-slate-900);
+  border-radius: 48px;
+  padding: 12px;
+  box-shadow: 0 30px 60px -15px rgba(0,0,0,0.3), 0 0 0 1px #090D16, 0 10px 20px rgba(0,0,0,0.1);
+  position: relative;
+  border: 4px solid #334155;
+  outline: none;
+}
+
+.phone-island {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 24px;
+  background-color: var(--color-slate-900);
+  border-radius: var(--radius-full);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(100% 100% at 50% 0%, #FFFFFF 0%, #F0FDFA 100%);
+  border-radius: 38px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.08);
+}
+
+.screen-quick-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-crystal-white);
+  border: 1px solid var(--color-slate-200);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.quick-nav-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-slate-500);
+}
+
+.form-select {
+  border: 1px solid var(--color-slate-200);
+  background-color: var(--color-slate-50);
+  padding: 4px 10px;
+  font-family: var(--font-headings);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 6px;
+  outline: none;
+}
+
+/* Simulator Control Panel */
+.simulator-controls {
+  width: 380px;
+}
+
+.control-card {
+  background-color: var(--color-crystal-white);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.control-card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+
+.control-card h3 {
+  font-size: 0.9rem;
+  color: var(--color-slate-500);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.control-card hr {
+  border: none;
+  border-top: 1px solid var(--color-slate-100);
+  margin: 16px 0;
+}
+
+.control-card .subtitle {
+  font-size: 0.85rem;
+  color: var(--color-slate-500);
+  line-height: 1.4;
+}
+
+.control-group {
+  margin-bottom: 16px;
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-slate-700);
+  margin-bottom: 8px;
+}
+
+.range-slider {
+  width: 100%;
+  -webkit-appearance: none;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-slate-100);
+  outline: none;
+}
+
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-ocean-blue);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 102, 255, 0.3);
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--color-slate-400);
+  margin-top: 4px;
+}
+
+.btn-toggle-group {
+  display: flex;
+  background-color: var(--color-slate-100);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  gap: 2px;
+}
+
+.toggle-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 6px;
+  font-family: var(--font-headings);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--color-slate-500);
+  transition: var(--transition-normal);
+}
+
+.toggle-btn.active {
+  background-color: var(--color-crystal-white);
+  color: var(--color-ocean-blue);
+  box-shadow: var(--shadow-sm);
+}
+
+.switch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.switch-title {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--color-slate-800);
+}
+
+.switch-desc {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--color-slate-400);
+}
+
+/* Switch styling */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-row .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-slate-200);
+  transition: .3s;
+}
+
+.switch-row .slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .3s;
+}
+
+.switch-row input:checked + .slider {
+  background-color: var(--color-ocean-blue);
+}
+
+.switch-row input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+.switch-row .slider.round {
+  border-radius: 34px;
+}
+
+.switch-row .slider.round:before {
+  border-radius: 50%;
+}
+
+.control-help {
+  display: flex;
+  gap: 10px;
+  background-color: #F0F9FF;
+  border: 1px solid #BAE6FD;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  color: #0369A1;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  margin-top: 16px;
+}
+
+/* ---------------------------------------------------- */
+/* SECTION 2: Canvas Screens Grid */
+/* ---------------------------------------------------- */
+
+.gallery-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background-color: var(--color-crystal-white);
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-slate-200);
+  box-shadow: var(--shadow-sm);
+}
+
+.gallery-info h2 {
+  font-size: 1.15rem;
+}
+
+.gallery-info p {
+  font-size: 0.82rem;
+  color: var(--color-slate-500);
+  margin-top: 2px;
+}
+
+.gallery-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.canvas-zoom-indicator {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-slate-500);
+  margin-right: 8px;
+}
+
+.icon-btn, .text-btn {
+  background-color: var(--color-slate-100);
+  border: 1px solid var(--color-slate-200);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--font-headings);
+  font-weight: 600;
+  transition: var(--transition-normal);
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  font-size: 1.1rem;
+}
+
+.text-btn {
+  padding: 0 12px;
+  height: 32px;
+  font-size: 0.8rem;
+}
+
+.icon-btn:hover, .text-btn:hover {
+  background-color: var(--color-slate-200);
+}
+
+.canvas-grid-wrapper {
+  overflow: auto;
+  height: calc(100vh - 210px);
+  background-color: #E2E8F0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-slate-300);
+  position: relative;
+}
+
+.canvas-scroll-container {
+  display: grid;
+  grid-template-columns: repeat(5, 380px);
+  gap: 60px;
+  padding: 60px;
+  width: max-content;
+  transform-origin: top left;
+  transition: transform 0.2s ease-out;
+}
+
+/* Individual screen element wrapper inside the canvas grid */
+.canvas-screen-card {
+  width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.canvas-screen-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-slate-600);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.canvas-screen-title span {
+  background-color: var(--color-crystal-white);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  border: 1px solid var(--color-slate-200);
+}
+
+.canvas-screen-frame {
+  height: 760px;
+  background-color: var(--color-crystal-white);
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.05);
+  border: 1px solid var(--color-slate-200);
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-normal);
+}
+
+.canvas-screen-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 102, 255, 0.08);
+  border-color: var(--color-ocean-blue);
+}
+
+.canvas-screen-frame.selected {
+  border: 3px solid var(--color-ocean-blue);
+  box-shadow: 0 0 0 4px var(--color-sky-blue), 0 20px 40px rgba(0, 102, 255, 0.12);
+}
+
+/* ---------------------------------------------------- */
+/* SECTION 3: Design System View */
+/* ---------------------------------------------------- */
+
+.design-system-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.ds-header {
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--color-slate-200);
+  padding-bottom: 20px;
+}
+
+.ds-header h1 {
+  font-size: 2rem;
+  color: var(--color-ocean-blue);
+  margin-bottom: 6px;
+}
+
+.ds-header p {
+  color: var(--color-slate-500);
+  font-size: 0.95rem;
+}
+
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.ds-card {
+  background-color: var(--color-crystal-white);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ds-card h2 {
+  font-size: 1.25rem;
+  border-bottom: 1px solid var(--color-slate-100);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.ds-section-intro {
+  font-size: 0.85rem;
+  color: var(--color-slate-500);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* Swatches */
+.palette-group {
+  margin-bottom: 20px;
+}
+
+.palette-group h3 {
+  font-size: 0.82rem;
+  color: var(--color-slate-400);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.swatches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.swatch-item {
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--color-slate-50);
+  transition: var(--transition-normal);
+}
+
+.swatch-item:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-sm);
+}
+
+.swatch-color {
+  height: 60px;
+}
+
+.swatch-details {
+  padding: 8px;
+}
+
+.swatch-details strong {
+  display: block;
+  font-size: 0.78rem;
+  font-family: var(--font-headings);
+}
+
+.swatch-details span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--color-slate-500);
+  font-family: monospace;
+  margin-top: 1px;
+}
+
+.swatch-details small {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--color-slate-400);
+  margin-top: 3px;
+  line-height: 1.2;
+}
+
+/* Typography scale spec */
+.typography-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.typo-item {
+  border-bottom: 1px solid var(--color-slate-100);
+  padding-bottom: 12px;
+  cursor: pointer;
+}
+
+.typo-spec {
+  font-size: 0.72rem;
+  color: var(--color-slate-400);
+  font-family: monospace;
+  margin-bottom: 4px;
+}
+
+.typo-sample {
+  color: var(--color-slate-800);
+}
+
+/* Buttons and Inputs */
+.interactive-ds-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.ds-sub-section h3 {
+  font-size: 0.9rem;
+  color: var(--color-slate-400);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.component-flexrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+.component-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.component-grid-3-wide {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.component-example-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: var(--color-slate-50);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.component-example-item:hover {
+  border-color: var(--color-ocean-blue);
+  background-color: var(--color-crystal-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.component-example-item > span {
+  font-size: 0.72rem;
+  color: var(--color-slate-400);
+  margin-top: 4px;
+}
+
+.ds-widget-preview {
+  background-color: var(--color-slate-100);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-slate-200);
+  overflow: hidden;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.component-spec-text {
+  font-size: 0.78rem;
+  color: var(--color-slate-500);
+  line-height: 1.4;
+  margin-top: 6px;
+}
+
+/* ---------------------------------------------------- */
+/* Premium Custom UI Components Design System CSS Rules */
+/* ---------------------------------------------------- */
+
+/* 1. Brand Buttons */
+.ds-btn {
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ds-btn-primary {
+  background: linear-gradient(135deg, var(--color-ocean-blue), var(--color-aqua-blue));
+  color: var(--color-crystal-white);
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.2);
+}
+
+.ds-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 102, 255, 0.3);
+}
+
+.ds-btn-secondary {
+  background-color: var(--color-sky-blue);
+  color: var(--color-ocean-blue);
+}
+
+.ds-btn-secondary:hover {
+  background-color: #bae6fd;
+}
+
+.ds-btn-accent {
+  background-color: var(--color-alert-red);
+  color: var(--color-crystal-white);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.ds-btn-accent:hover {
+  background-color: #dc2626;
+}
+
+.ds-btn-ghost {
+  background-color: transparent;
+  color: var(--color-slate-600);
+  border: 1px solid var(--color-slate-200);
+}
+
+.ds-btn-ghost:hover {
+  background-color: var(--color-slate-100);
+  color: var(--color-slate-800);
+}
+
+/* 2. Text Fields */
+.ds-input-label {
+  font-family: var(--font-headings);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-slate-600);
+  margin-bottom: 2px;
+}
+
+.ds-input {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-slate-200);
+  background-color: var(--color-crystal-white);
+  outline: none;
+  color: var(--color-slate-800);
+  transition: var(--transition-normal);
+}
+
+.ds-input:focus, .ds-input-focus {
+  border-color: var(--color-ocean-blue);
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+  background-color: var(--color-crystal-white);
+}
+
+/* Checkbox design */
+.ds-checkbox-wrapper {
+  display: block;
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--color-slate-600);
+  user-select: none;
+}
+
+.ds-checkbox-wrapper input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 18px;
+  width: 18px;
+  background-color: var(--color-crystal-white);
+  border: 1.5px solid var(--color-slate-200);
+  border-radius: 4px;
+  transition: var(--transition-normal);
+}
+
+.ds-checkbox-wrapper:hover input ~ .checkmark {
+  border-color: var(--color-ocean-blue);
+}
+
+.ds-checkbox-wrapper input:checked ~ .checkmark {
+  background-color: var(--color-ocean-blue);
+  border-color: var(--color-ocean-blue);
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.ds-checkbox-wrapper input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.ds-checkbox-wrapper .checkmark:after {
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* 3. Badges */
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  font-family: var(--font-headings);
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.animate-ping {
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+.ds-badge-running {
+  background-color: #E6FDF5;
+  color: var(--color-fresh-green);
+}
+
+.ds-badge-running .badge-dot {
+  background-color: var(--color-fresh-green);
+}
+
+.ds-badge-stopped {
+  background-color: var(--color-slate-100);
+  color: var(--color-slate-500);
+}
+
+.ds-badge-stopped .badge-dot {
+  background-color: var(--color-slate-400);
+}
+
+.ds-badge-auto {
+  background-color: var(--color-sky-blue);
+  color: var(--color-ocean-blue);
+}
+
+.ds-badge-alert {
+  background-color: #FEF2F2;
+  color: var(--color-alert-red);
+}
+
+.ds-badge-battery {
+  background-color: #FFFBEB;
+  color: var(--color-soft-gold);
+}
+
+/* ---------------------------------------------------- */
+/* Inner phone screen elements & mobile specific layouts */
+/* ---------------------------------------------------- */
+
+.phone-header {
+  padding: 34px 20px 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: transparent;
+}
+
+.phone-header-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.phone-header-subtitle {
+  font-size: 0.75rem;
+  color: var(--color-slate-400);
+}
+
+.phone-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 1. Animated Water Tank UI element */
+.tank-spec-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.spec-tank-outer {
+  width: 170px;
+  height: 220px;
+  border: 4px solid var(--color-crystal-white);
+  background-color: rgba(255, 255, 255, 0.4);
+  border-radius: 40px;
+  box-shadow: 0 10px 25px rgba(14, 165, 233, 0.15), inset 0 2px 10px rgba(0,0,0,0.02);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px);
+}
+
+.spec-tank-level {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.8) 0%, rgba(0, 102, 255, 0.85) 100%);
+  transition: height 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Wave Animation inside Water Level */
+.spec-wave {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 200%;
+  height: 20px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0 C150,90 350,0 500,40 C650,80 850,10 1000,50 C1150,90 1250,30 1300,40 L1300,120 L0,120 Z" fill="rgba(14, 165, 233, 0.85)"/></svg>');
+  background-size: 50% 100%;
+  animation: tank-wave-anim 4s linear infinite;
+}
+
+.spec-tank-level::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: -50%;
+  width: 200%;
+  height: 20px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0 C150,60 300,10 450,40 C600,70 750,20 900,50 C1050,80 1200,30 1300,40 L1300,120 L0,120 Z" fill="rgba(255, 255, 255, 0.35)"/></svg>');
+  background-size: 50% 100%;
+  animation: tank-wave-anim-back 6s linear infinite;
+}
+
+@keyframes tank-wave-anim {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes tank-wave-anim-back {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(50%); }
+}
+
+/* Water Flowing In (Top input nozzle preview) */
+.water-inflow-stream {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 80px;
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.9) 0%, rgba(0, 102, 255, 0.2) 100%);
+  animation: water-stream-anim 1s linear infinite;
+  display: none;
+  z-index: 1;
+}
+
+@keyframes water-stream-anim {
+  0% { opacity: 0.3; height: 0px; top: 15px; }
+  50% { opacity: 1; height: 100px; }
+  100% { opacity: 0; height: 120px; top: 40px; }
+}
+
+.spec-tank-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spec-tank-percent {
+  font-size: 2.25rem;
+  font-family: var(--font-headings);
+  font-weight: 800;
+  color: var(--color-slate-900);
+  line-height: 1;
+  text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+}
+
+.spec-tank-liters {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--color-slate-700);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* 2. Glassmorphism cards inside screens */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: var(--transition-normal);
+}
+
+.glass-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.glass-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.glass-card-title {
+  font-size: 0.78rem;
+  color: var(--color-slate-400);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+}
+
+.glass-card-val {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-slate-900);
+}
+
+.glass-card-sub {
+  font-size: 0.72rem;
+  color: var(--color-slate-500);
+}
+
+/* 3. Bottom phone navigation bar */
+.phone-bottom-nav {
+  height: 72px;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(0, 102, 255, 0.08);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 10px 10px 10px;
+  position: relative;
+  z-index: 5;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-slate-400);
+  cursor: pointer;
+  transition: var(--transition-normal);
+  text-decoration: none;
+  font-family: var(--font-headings);
+  font-size: 0.62rem;
+  font-weight: 700;
+  gap: 3px;
+  flex: 1;
+}
+
+.nav-item svg {
+  stroke-width: 2.2;
+}
+
+.nav-item:hover, .nav-item.active {
+  color: var(--color-ocean-blue);
+}
+
+.nav-item.active svg {
+  stroke: var(--color-ocean-blue);
+  fill: var(--color-sky-blue);
+}
+
+/* 4. Onboarding, Splash screen structures */
+.splash-bg {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--color-sky-blue) 0%, #FFFFFF 50%, #E6FDF5 100%);
+  padding: 24px;
+}
+
+.splash-logo {
+  width: 80px;
+  height: 80px;
+  background: var(--color-crystal-white);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  border: var(--border-glass);
+  margin-bottom: 20px;
+  animation: splash-logo-bounce 2s infinite ease-in-out;
+}
+
+@keyframes splash-logo-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.splash-logo svg {
+  width: 48px;
+  height: 48px;
+}
+
+.splash-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--color-ocean-blue);
+  letter-spacing: -0.5px;
+}
+
+.splash-tagline {
+  font-size: 0.85rem;
+  color: var(--color-slate-500);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.splash-loader {
+  width: 40px;
+  height: 4px;
+  background-color: var(--color-slate-100);
+  border-radius: var(--radius-full);
+  margin-top: 48px;
+  overflow: hidden;
+  position: relative;
+}
+
+.splash-loader-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 40%;
+  background-color: var(--color-ocean-blue);
+  border-radius: var(--radius-full);
+  animation: loader-slide 1.5s infinite linear;
+}
+
+@keyframes loader-slide {
+  0% { left: -40%; }
+  100% { left: 100%; }
+}
+
+/* Device Card on Screen Grid */
+.device-card-mock {
+  width: 100%;
+  background-color: var(--color-crystal-white);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-mock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-mock-header h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.card-sub {
+  font-size: 0.72rem;
+  color: var(--color-slate-400);
+}
+
+.mock-device-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.mock-stat {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  margin-bottom: 4px;
+}
+
+.mock-stat span {
+  color: var(--color-slate-500);
+}
+
+.mock-stat strong {
+  font-weight: 700;
+}
+
+.mock-progress-bar {
+  width: 100%;
+  height: 6px;
+  background-color: var(--color-slate-100);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.mock-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+}
+
+.card-mock-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--color-slate-400);
+  border-top: 1px solid var(--color-slate-100);
+  padding-top: 8px;
+}
+
+.text-amber {
+  background-color: var(--color-soft-gold);
+}
+
+/* Chart Container inside Dashboard Details */
+.spec-chart-container {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  height: 160px;
+}
+
+.chart-y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: var(--color-slate-400);
+  font-family: monospace;
+  padding-bottom: 20px;
+}
+
+.chart-bars {
+  display: flex;
+  justify-content: space-between;
+  flex: 1;
+  align-items: flex-end;
+}
+
+.chart-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.chart-bar-fill {
+  width: 16px;
+  background: linear-gradient(180deg, var(--color-sky-blue) 0%, rgba(14, 165, 233, 0.4) 100%);
+  border-radius: 4px 4px 0 0;
+  transition: height 0.5s ease-out;
+}
+
+.chart-bar-fill.active {
+  background: linear-gradient(180deg, var(--color-aqua-blue) 0%, var(--color-ocean-blue) 100%);
+  box-shadow: 0 4px 8px rgba(0, 102, 255, 0.15);
+}
+
+.chart-bar-col span {
+  font-size: 0.68rem;
+  color: var(--color-slate-400);
+  font-weight: 600;
+}
+
+/* Auth Pages Style */
+.auth-title-block {
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 24px;
+}
+
+.auth-title-block h2 {
+  font-size: 1.5rem;
+  color: var(--color-slate-900);
+  font-weight: 800;
+}
+
+.auth-title-block p {
+  font-size: 0.85rem;
+  color: var(--color-slate-400);
+  margin-top: 4px;
+}
+
+.form-group-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.otp-box-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.otp-input {
+  height: 52px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-slate-200);
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-family: var(--font-headings);
+  outline: none;
+  background-color: var(--color-crystal-white);
+  transition: var(--transition-normal);
+}
+
+.otp-input:focus {
+  border-color: var(--color-ocean-blue);
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.10);
+}
+
+/* Timeline lists */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 14px;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  left: 21px;
+  top: 30px;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--color-slate-100);
+}
+
+.timeline-item:last-child::after {
+  display: none;
+}
+
+.timeline-icon-cell {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--color-slate-100);
+  border: 1px solid var(--color-slate-200);
+}
+
+.timeline-info-cell {
+  flex: 1;
+}
+
+.timeline-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.timeline-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-slate-800);
+}
+
+.timeline-time {
+  font-size: 0.72rem;
+  color: var(--color-slate-400);
+  font-weight: 500;
+}
+
+.timeline-body {
+  font-size: 0.78rem;
+  color: var(--color-slate-500);
+  line-height: 1.4;
+}
+
+/* Empty states graphic simulation */
+.empty-graphic-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.empty-icon-box {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-sky-blue) 0%, rgba(14, 165, 233, 0.05) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border: var(--border-glass);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.empty-graphic-wrapper h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.empty-graphic-wrapper p {
+  font-size: 0.8rem;
+  color: var(--color-slate-400);
+  line-height: 1.5;
+  max-width: 240px;
+  margin-bottom: 20px;
+}
+
+/* Onboarding Success Page Circle checkmark path animation */
+.success-checkmark-svg {
+  width: 90px;
+  height: 90px;
+  margin-bottom: 20px;
+}
+
+.success-checkmark-svg circle {
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  stroke: var(--color-fresh-green);
+  stroke-width: 6;
+  fill: none;
+  transform-origin: center;
+  animation: success-circle-stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.success-checkmark-svg path {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  stroke: var(--color-fresh-green);
+  stroke-width: 6;
+  stroke-linecap: round;
+  fill: none;
+  animation: success-check-stroke 0.4s 0.5s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+@keyframes success-circle-stroke {
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes success-check-stroke {
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Responsive specs override for smaller monitors */
+@media (max-width: 1100px) {
+  .simulator-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* NATIVE MOBILE VIEW PORT OPTIMIZATION */
+@media (max-width: 600px) {
+  /* Hide figma chrome to render the app natively, but keep the
+     simulator controls available via a slide-up drawer */
+  .figma-header,
+  .figma-sidebar,
+  .screen-quick-nav {
+    display: none !important;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .workspace-body {
+    display: block;
+    height: 100vh;
+  }
+
+  .figma-canvas {
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: none;
+  }
+
+  .canvas-tab-content {
+    padding: 0;
+    height: 100%;
+  }
+
+  .simulator-layout {
+    display: block;
+    height: 100%;
+    padding: 0;
+  }
+
+  /* Floating "Simulate" button to open the controls drawer */
+  .mobile-controls-fab {
+    display: flex;
+    position: fixed;
+    bottom: 22px;
+    right: 18px;
+    z-index: 500;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--color-ocean-blue), var(--color-aqua-blue));
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 13px 18px;
+    font-family: var(--font-headings);
+    font-weight: 700;
+    font-size: 0.85rem;
+    box-shadow: 0 8px 24px rgba(0, 102, 255, 0.35);
+  }
+
+  .mobile-controls-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 600;
+  }
+  .mobile-controls-backdrop.open { display: block; }
+
+  /* The controls panel becomes a bottom sheet, hidden below the
+     viewport until the FAB is tapped */
+  .simulator-controls {
+    display: block !important;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    max-height: 82vh;
+    overflow-y: auto;
+    background: var(--color-crystal-white);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.25);
+    z-index: 700;
+    padding: 8px 4px 24px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+  .simulator-controls.mobile-open {
+    transform: translateY(0);
+  }
+  .simulator-controls .control-card {
+    padding: 8px 16px 0;
+  }
+  /* Drag-handle affordance */
+  .simulator-controls::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: var(--color-slate-300);
+    border-radius: 4px;
+    margin: 8px auto 4px;
+  }
+
+  .device-frame-wrapper {
+    width: 100vw;
+    height: 100vh;
+  }
+
+  /* Make the phone screen fill the real mobile screen */
+  .phone-case {
+    width: 100vw !important;
+    height: 100vh !important;
+    border-radius: 0 !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background-color: transparent;
+  }
+
+  .phone-island {
+    display: none !important; /* Hide black notch on real phones */
+  }
+
+  .phone-screen {
+    border-radius: 0 !important;
+    height: 100vh !important;
+    width: 100vw !important;
+    box-shadow: none !important;
+  }
+
+  /* Adjust status bar height to feel native */
+  .phone-header {
+    padding: 16px 20px 10px 20px;
+  }
+}
+
+/* Demo-day clean view: Inspector panel hidden by default, revealed via Inspect Code toggle */
+.sidebar-section.specs-only {
+  display: none;
+}
+.figma-workspace.inspect-active .sidebar-section.specs-only {
+  display: block;
+}
+
+/* ==========================================================
+   Live Push Notification Toasts (demo-realism layer)
+   ========================================================== */
+#toast-stack {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 340px;
+  max-width: calc(100vw - 40px);
+  pointer-events: none;
+}
+
+.push-toast {
+  pointer-events: auto;
+  background: var(--color-crystal-white);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--color-slate-200);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  animation: toast-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  border-left: 4px solid var(--color-ocean-blue);
+}
+
+.push-toast.leaving {
+  animation: toast-out 0.3s ease forwards;
+}
+
+.push-toast.type-success { border-left-color: var(--color-fresh-green); }
+.push-toast.type-warning { border-left-color: var(--color-soft-gold); }
+.push-toast.type-alert   { border-left-color: var(--color-alert-red); }
+.push-toast.type-info    { border-left-color: var(--color-aqua-blue); }
+
+.push-toast-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-sky-blue);
+  color: var(--color-ocean-blue);
+}
+.push-toast.type-success .push-toast-icon { background: #D1FAE5; color: var(--color-fresh-green); }
+.push-toast.type-warning .push-toast-icon { background: #FEF3C7; color: var(--color-soft-gold); }
+.push-toast.type-alert   .push-toast-icon { background: #FEE2E2; color: var(--color-alert-red); }
+.push-toast.type-info    .push-toast-icon { background: #E0F2FE; color: var(--color-aqua-blue); }
+
+.push-toast-body { flex: 1; min-width: 0; }
+.push-toast-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.push-toast-app {
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-slate-400);
+}
+.push-toast-time {
+  font-size: 0.68rem;
+  color: var(--color-slate-400);
+  flex-shrink: 0;
+}
+.push-toast-title {
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-slate-900);
+  margin-top: 2px;
+}
+.push-toast-msg {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--color-slate-600);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.push-toast-close {
+  background: none;
+  border: none;
+  color: var(--color-slate-400);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.push-toast-close:hover { color: var(--color-slate-700); }
+
+@keyframes toast-in {
+  from { transform: translateX(120%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes toast-out {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(120%); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  #toast-stack {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+  }
+}
+
+/* Mobile controls drawer trigger - hidden on desktop by default */
+.mobile-controls-fab,
+.mobile-controls-backdrop {
+  display: none;
+}
+
+/* ==========================================================
+   Enable Push Notifications banner (real permission prompt
+   must be triggered by an actual tap, not fired on page load)
+   ========================================================== */
+.enable-push-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9998;
+  background: var(--color-slate-900);
+  color: #fff;
+  border-radius: 14px;
+  padding: 14px 14px 14px 18px;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  max-width: 420px;
+  margin: 0 auto;
+}
+.enable-push-banner.visible { display: flex; }
+.enable-push-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.enable-push-text strong {
+  font-family: var(--font-headings);
+  font-size: 0.88rem;
+}
+.enable-push-text span {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  color: var(--color-slate-300);
+}
+.enable-push-btn {
+  background: var(--color-aqua-blue);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+.dismiss-push-btn {
+  background: none;
+  border: none;
+  color: var(--color-slate-400);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  padding: 0 2px;
+}
+
+@media (max-width: 600px) {
+  .enable-push-banner {
+    bottom: 90px; /* clear the mobile-controls-fab */
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- Figma Workspace Shell -->
+  <div class="figma-workspace">
+    
+    <!-- Top Bar -->
+    <header class="figma-header">
+      <div class="header-logo">
+        <div class="logo-icon-container">
+          <svg class="logo-icon" viewBox="0 0 24 24" width="24" height="24">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" fill="url(#drop-grad)"/>
+            <defs>
+              <linearGradient id="drop-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0066FF"/>
+                <stop offset="100%" stop-color="#0EA5E9"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <span class="logo-title">AquaFill</span>
+          <span class="logo-subtitle">Smart Water. Smarter Living.</span>
+        </div>
+      </div>
+
+      <div class="header-center-info">
+        <span class="badge badge-primary">Figma Spec Mode</span>
+        <span class="badge badge-success">Production Ready UI</span>
+        <span class="badge badge-accent">Auto-Layout Active</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-theme-toggle" class="header-btn" title="Toggle Light/Cinematic">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+        <button id="btn-inspect-mode" class="header-btn" title="Show Dev Specs">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+          Inspect Code
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Area -->
+    <div class="workspace-body">
+      
+      <!-- Side Navigation Panel -->
+      <nav class="figma-sidebar">
+        <div class="sidebar-section">
+          <h3>NAVIGATOR</h3>
+          <ul class="nav-links">
+            <li>
+              <a href="#prototype" class="nav-link active" data-tab="prototype">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                Interactive Simulator
+              </a>
+            </li>
+            <li>
+              <a href="#gallery" class="nav-link" data-tab="gallery">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                Screen Gallery (39 Screens)
+              </a>
+            </li>
+            <li>
+              <a href="#design-system" class="nav-link" data-tab="design-system">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                Design System & Library
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-section specs-only">
+          <h3>INSPECTOR (AUTO LAYOUT)</h3>
+          <div class="inspector-panel" id="inspector-properties">
+            <p class="empty-inspector-text">Click any component or screen to view Figma Specs & CSS properties.</p>
+          </div>
+        </div>
+
+        <div class="sidebar-section flex-grow"></div>
+        
+        <div class="sidebar-footer">
+          <div class="designer-profile">
+            <div class="avatar">AG</div>
+            <div class="info">
+              <div class="name">Antigravity Design</div>
+              <div class="role">Lead UX Architect</div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Workspace Canvas -->
+      <main class="figma-canvas">
+        
+        <!-- SECTION 1: Interactive Prototype Simulator -->
+        <section id="tab-prototype" class="canvas-tab-content active">
+          <div class="simulator-layout">
+            
+            <!-- Smartphone Frame Container -->
+            <div class="device-frame-wrapper">
+              <div class="phone-case">
+                <div class="phone-island"></div>
+                <div class="phone-screen" id="simulator-screen-container">
+                  <!-- Active Screen injected here via app.js -->
+                </div>
+              </div>
+              
+              <!-- Quick Navigation Overlay -->
+              <div class="screen-quick-nav">
+                <span class="quick-nav-title">Jump to Screen:</span>
+                <select id="quick-screen-select" class="form-select">
+                  <optgroup label="Auth & Onboarding">
+                    <option value="splash">1. Splash Screen</option>
+                    <option value="welcome">2. Onboarding Welcome</option>
+                    <option value="login">3. Login</option>
+                    <option value="signup">4. Create Account</option>
+                    <option value="forgot">5. Forgot Password</option>
+                    <option value="otp">6. OTP Verification</option>
+                    <option value="installation-wizard">7. Onboarding Setup Wizard</option>
+                  </optgroup>
+                  <optgroup label="Core Dashboard">
+                    <option value="home-idle" selected>8. Home - Pump Idle</option>
+                    <option value="home-running">9. Home - Pump Running</option>
+                    <option value="devices">10. Devices Grid</option>
+                    <option value="details-home">11. Tank Details (Home)</option>
+                    <option value="details-farm">12. Tank Details (Farm - Low)</option>
+                    <option value="pump-details">13. Pump Diagnostics Details</option>
+                    <option value="pump-manual">14. Manual Control Station</option>
+                  </optgroup>
+                  <optgroup label="Advanced Features">
+                    <option value="auto-fill">15. Auto Fill Config</option>
+                    <option value="dry-run">16. Dry Run Alert</option>
+                    <option value="power-failure">17. Power Failure / Offline</option>
+                    <option value="device-health">18. Device Health Stats</option>
+                    <option value="water-schedule">19. Municipal Water Schedule</option>
+                    <option value="vacation-mode">20. Vacation Mode settings</option>
+                    <option value="maintenance">21. Maintenance Dashboard</option>
+                    <option value="family-sharing">22. Family sharing permissions</option>
+                    <option value="notifications">23. Notification Timeline</option>
+                    <option value="history-daily">24. Daily Analytics</option>
+                    <option value="history-weekly">25. Weekly Analytics</option>
+                    <option value="history-monthly">26. Monthly Analytics</option>
+                    <option value="customer-support">27. Customer Support FAQ</option>
+                  </optgroup>
+                  <optgroup label="Pairing Wizard">
+                    <option value="pair-onboarding">28. Pair Onboarding</option>
+                    <option value="pair-search">29. Pair Search Bluetooth</option>
+                    <option value="pair-wifi">30. Pair Wi-Fi Login</option>
+                    <option value="pair-qr">31. Pair QR Code Scan</option>
+                    <option value="pair-success">32. Pair Success Animation</option>
+                  </optgroup>
+                  <optgroup label="Empty States">
+                    <option value="empty-devices">33. Empty State - No Devices</option>
+                    <option value="empty-notifications">34. Empty State - No Notifications</option>
+                    <option value="empty-internet">35. Empty State - No Internet</option>
+                    <option value="empty-water">36. Empty State - No Water</option>
+                    <option value="empty-history">37. Empty State - No History</option>
+                    <option value="empty-power">38. Empty State - No Power</option>
+                    <option value="empty-reports">39. Empty State - No Reports</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+
+            <!-- Simulator Control Panel -->
+            <div class="simulator-controls">
+              <div class="control-card">
+                <h2>Simulator Controls</h2>
+                <p class="subtitle">Use these toggles to change states and trigger conditions inside the phone preview.</p>
+                
+                <hr>
+
+                <div class="control-group">
+                  <label class="control-label">
+                    <span>Simulated Tank Level</span>
+                    <strong id="val-tank-level">72%</strong>
+                  </label>
+                  <input type="range" id="slider-tank-level" class="range-slider" min="0" max="100" value="72">
+                  <div class="range-labels">
+                    <span>Empty</span>
+                    <span>Low (30%)</span>
+                    <span>Full (95%+)</span>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label">Pump Operational State</label>
+                  <div class="btn-toggle-group">
+                    <button class="toggle-btn" id="ctrl-pump-stop">Stop Pump</button>
+                    <button class="toggle-btn active" id="ctrl-pump-start">Start Pump</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label">Filling Mode</label>
+                  <div class="btn-toggle-group">
+                    <button class="toggle-btn active" id="ctrl-mode-auto">Auto Mode</button>
+                    <button class="toggle-btn" id="ctrl-mode-manual">Manual</button>
+                  </div>
+                </div>
+
+                <hr>
+
+                <h3>Trigger System Alerts</h3>
+                
+                <div class="switch-row">
+                  <div>
+                    <strong class="switch-title">Dry Run Fault</strong>
+                    <span class="switch-desc">Simulate water source empty / blockage</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="trigger-dry-run">
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+
+                <div class="switch-row">
+                  <div>
+                    <strong class="switch-title">Power Outage</strong>
+                    <span class="switch-desc">Simulate mains power loss (runs on battery)</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="trigger-power-loss">
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+
+                <div class="switch-row">
+                  <div>
+                    <strong class="switch-title">Internet Connectivity Loss</strong>
+                    <span class="switch-desc">Disconnect phone app from the Wi-Fi controller</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="trigger-no-internet">
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+
+                <div class="switch-row">
+                  <div>
+                    <strong class="switch-title">No Devices Active</strong>
+                    <span class="switch-desc">Show zero-state pairing onboarding</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="trigger-no-devices">
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+
+                <div class="control-help">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                  <span>Interact with screens inside the phone frame directly, or use these sliders to test edges.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile-only floating trigger for the controls drawer -->
+            <button id="mobile-controls-fab" class="mobile-controls-fab" aria-label="Open simulator controls">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Simulate</span>
+            </button>
+            <div id="mobile-controls-backdrop" class="mobile-controls-backdrop"></div>
+
+          </div>
+        </section>
+
+        <!-- SECTION 2: Screen Gallery Artboard -->
+        <section id="tab-gallery" class="canvas-tab-content">
+          <div class="gallery-controls">
+            <div class="gallery-info">
+              <h2>Figma Canvas: Screens Overview</h2>
+              <p>Double-click a screen to edit details or inspect layout specs. There are 29 unique views built into the AquaFill design project.</p>
+            </div>
+            <div class="gallery-actions">
+              <span class="canvas-zoom-indicator">Zoom: 100%</span>
+              <button id="btn-zoom-out" class="icon-btn">-</button>
+              <button id="btn-zoom-reset" class="text-btn">Reset</button>
+              <button id="btn-zoom-in" class="icon-btn">+</button>
+            </div>
+          </div>
+          
+          <div class="canvas-grid-wrapper">
+            <div class="canvas-scroll-container" id="gallery-canvas-container">
+              <!-- All 29 screens displayed simultaneously in a canvas grid -->
+              <!-- Rendered programmatically via JS for cleaner loading -->
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: Design System Explorer -->
+        <section id="tab-design-system" class="canvas-tab-content">
+          <div class="design-system-container">
+            
+            <div class="ds-header">
+              <h1>AquaFill UI Design System</h1>
+              <p>High-fidelity component library and brand guidelines. Engineered with pure CSS variables and modular flex/grid Auto Layout guidelines.</p>
+            </div>
+
+            <div class="ds-grid">
+              
+              <!-- Color Palettes -->
+              <div class="ds-card">
+                <h2>1. Cinematic Color Tokens</h2>
+                <p class="ds-section-intro">AquaFill uses a bright, high-contrast palette layered with transparent white reflections (glassmorphism) to feel premium.</p>
+                
+                <div class="palette-group">
+                  <h3>Brand Core</h3>
+                  <div class="swatches-grid">
+                    <div class="swatch-item" data-css="--color-crystal-white">
+                      <div class="swatch-color" style="background-color: #FFFFFF; border: 1px solid #E2E8F0;"></div>
+                      <div class="swatch-details">
+                        <strong>Crystal White</strong>
+                        <span>#FFFFFF</span>
+                        <small>Card Backgrounds</small>
+                      </div>
+                    </div>
+                    <div class="swatch-item" data-css="--color-ocean-blue">
+                      <div class="swatch-color" style="background-color: #0066FF;"></div>
+                      <div class="swatch-details">
+                        <strong>Ocean Blue</strong>
+                        <span>#0066FF</span>
+                        <small>Primary Buttons / Accent</small>
+                      </div>
+                    </div>
+                    <div class="swatch-item" data-css="--color-aqua-blue">
+                      <div class="swatch-color" style="background-color: #0EA5E9;"></div>
+                      <div class="swatch-details">
+                        <strong>Aqua Blue</strong>
+                        <span>#0EA5E9</span>
+                        <small>Dashboard / Level Fill</small>
+                      </div>
+                    </div>
+                    <div class="swatch-item" data-css="--color-sky-blue">
+                      <div class="swatch-color" style="background-color: #E0F2FE;"></div>
+                      <div class="swatch-details">
+                        <strong>Sky Blue</strong>
+                        <span>#E0F2FE</span>
+                        <small>Light Gradients / Tint</small>
+                      </div>
+                    </div>
+                    <div class="swatch-item" data-css="--color-cyan">
+                      <div class="swatch-color" style="background-color: #06B6D4;"></div>
+                      <div class="swatch-details">
+                        <strong>Cyan</strong>
+                        <span>#06B6D4</span>
+                        <small>Secondary Accents</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="palette-group">
+                  <h3>Accents & Status Indication</h3>
+                  <div class="swatches-grid">
+                    <div class="swatch-item" data-css="--color-fresh-green">
+                      <div class="swatch-color" style="background-color: #10B981;"></div>
+                      <div class="swatch-details">
+                        <strong>Fresh Green</strong>
+                        <span>#10B981</span>
+                        <small>Auto Mode / Normal Status</small>
+                      </div>
+                    </div>
+                    <div class="swatch-item" data-css="--color-soft-gold">
+                      <div class="swatch-color" style="background-color: #F59E0B;"></div>
+                      <div class="swatch-details">
+                        <strong>Soft Gold</strong>
+                        <span>#F59E0B</span>
+                        <small>Warning / Offline Backup</small>
+                      </div>
+                    </div>
+                    <div class="swatch-item" data-css="--color-alert-red">
+                      <div class="swatch-color" style="background-color: #EF4444;"></div>
+                      <div class="swatch-details">
+                        <strong>Alert Red</strong>
+                        <span>#EF4444</span>
+                        <small>Dry Run Alert / Emergencies</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Typography scale -->
+              <div class="ds-card">
+                <h2>2. Typography Scale</h2>
+                <p class="ds-section-intro">Premium fonts: <strong>Outfit</strong> for geometric, friendly headings and <strong>Plus Jakarta Sans</strong> for body readability.</p>
+                
+                <div class="typography-list">
+                  <div class="typo-item" data-css="font-size: 2.25rem; font-weight: 800;">
+                    <div class="typo-spec">Heading XXL (36px / H1)</div>
+                    <div class="typo-sample font-heading" style="font-size: 2.25rem; font-weight: 800;">AquaFill Smart</div>
+                  </div>
+                  <div class="typo-item" data-css="font-size: 1.75rem; font-weight: 700;">
+                    <div class="typo-spec">Heading XL (28px / Dashboard Level)</div>
+                    <div class="typo-sample font-heading" style="font-size: 1.75rem; font-weight: 700;">72% Full</div>
+                  </div>
+                  <div class="typo-item" data-css="font-size: 1.25rem; font-weight: 600;">
+                    <div class="typo-spec">Heading L (20px / Card Headers)</div>
+                    <div class="typo-sample font-heading" style="font-size: 1.25rem; font-weight: 600;">Pump Runtime Today</div>
+                  </div>
+                  <div class="typo-item" data-css="font-size: 1rem; font-weight: 500;">
+                    <div class="typo-spec">Body Bold (16px / Buttons)</div>
+                    <div class="typo-sample" style="font-size: 1rem; font-weight: 600; color: #1E293B;">START PUMP NOW</div>
+                  </div>
+                  <div class="typo-item" data-css="font-size: 0.95rem; font-weight: 400;">
+                    <div class="typo-spec">Body Regular (15px / Content)</div>
+                    <div class="typo-sample" style="font-size: 0.95rem; font-weight: 400; color: #64748B;">Device firmware is up to date. Version 2.4.1 installed.</div>
+                  </div>
+                  <div class="typo-item" data-css="font-size: 0.8rem; font-weight: 500;">
+                    <div class="typo-spec">Caption (13px / Subtext)</div>
+                    <div class="typo-sample" style="font-size: 0.8rem; font-weight: 500; color: #94A3B8;">Last updated: Today, 10:32 AM</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Base Buttons and Inputs -->
+              <div class="ds-card span-2">
+                <h2>3. Interactive UI Elements</h2>
+                
+                <div class="interactive-ds-sections">
+                  
+                  <!-- Button Specifications -->
+                  <div class="ds-sub-section">
+                    <h3>Buttons Component Class</h3>
+                    <div class="component-flexrow">
+                      <div class="component-example-item" data-spec="btn-primary">
+                        <button class="ds-btn ds-btn-primary">Primary Action</button>
+                        <span>Primary (.ds-btn-primary)</span>
+                      </div>
+                      <div class="component-example-item" data-spec="btn-secondary">
+                        <button class="ds-btn ds-btn-secondary">Secondary Action</button>
+                        <span>Secondary (.ds-btn-secondary)</span>
+                      </div>
+                      <div class="component-example-item" data-spec="btn-accent">
+                        <button class="ds-btn ds-btn-accent">Emergency Stop</button>
+                        <span>Emergency Accent (.ds-btn-accent)</span>
+                      </div>
+                      <div class="component-example-item" data-spec="btn-ghost">
+                        <button class="ds-btn ds-btn-ghost">Cancel</button>
+                        <span>Ghost Button (.ds-btn-ghost)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Text Fields / Inputs -->
+                  <div class="ds-sub-section">
+                    <h3>Form Controls</h3>
+                    <div class="component-grid-3">
+                      <div class="component-example-item" data-spec="input-text">
+                        <label class="ds-input-label">Email Address</label>
+                        <input type="text" class="ds-input" value="info@aquafill.com" placeholder="Enter email">
+                        <span>Default Input (.ds-input)</span>
+                      </div>
+                      
+                      <div class="component-example-item" data-spec="input-focus">
+                        <label class="ds-input-label">Password</label>
+                        <input type="password" class="ds-input ds-input-focus" value="••••••••" placeholder="Enter password">
+                        <span>Active State (.ds-input-focus)</span>
+                      </div>
+
+                      <div class="component-example-item" data-spec="input-checkbox">
+                        <label class="ds-checkbox-wrapper">
+                          <input type="checkbox" checked>
+                          <span class="checkmark"></span>
+                          Keep me signed in on this device
+                        </label>
+                        <span>Remember Me Checkbox</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Badges / Status Indicators -->
+                  <div class="ds-sub-section">
+                    <h3>Status Badges</h3>
+                    <div class="component-flexrow">
+                      <div class="component-example-item" data-spec="badge-running">
+                        <span class="ds-badge ds-badge-running">
+                          <span class="badge-dot animate-ping"></span>
+                          Running
+                        </span>
+                        <span>Pump Active</span>
+                      </div>
+                      <div class="component-example-item" data-spec="badge-stopped">
+                        <span class="ds-badge ds-badge-stopped">
+                          <span class="badge-dot"></span>
+                          Stopped
+                        </span>
+                        <span>Pump Idle</span>
+                      </div>
+                      <div class="component-example-item" data-spec="badge-auto">
+                        <span class="ds-badge ds-badge-auto">Auto Mode</span>
+                        <span>Control Status</span>
+                      </div>
+                      <div class="component-example-item" data-spec="badge-alert">
+                        <span class="ds-badge ds-badge-alert">Dry Run Triggered</span>
+                        <span>Critical State</span>
+                      </div>
+                      <div class="component-example-item" data-spec="badge-battery">
+                        <span class="ds-badge ds-badge-battery">Battery Backup</span>
+                        <span>Power Mode</span>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Complex Dashboard Widgets -->
+              <div class="ds-card span-2">
+                <h2>4. Smart Widgets & Complex Components</h2>
+                <div class="interactive-ds-sections">
+                  
+                  <div class="component-grid-3-wide">
+                    
+                    <!-- Animated Water Tank Widget Spec -->
+                    <div class="component-example-item" data-spec="tank-widget">
+                      <h4>Animated Water Tank Widget</h4>
+                      <div class="ds-widget-preview flex-center" style="min-height: 240px;">
+                        
+                        <!-- Water Tank Component -->
+                        <div class="tank-spec-container">
+                          <div class="spec-tank-outer">
+                            <div class="spec-tank-level" style="height: 72%;">
+                              <div class="spec-wave"></div>
+                            </div>
+                            <div class="spec-tank-content">
+                              <span class="spec-tank-percent">72%</span>
+                              <span class="spec-tank-liters">7,200L / 10,000L</span>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                      <p class="component-spec-text">Uses dynamic SVG clipping for seamless wave animations. Responsive height calculation based on percentage level state.</p>
+                    </div>
+
+                    <!-- Pump Runtime Trend Chart -->
+                    <div class="component-example-item" data-spec="chart-widget">
+                      <h4>Water Consumption Analytics Chart</h4>
+                      <div class="ds-widget-preview flex-center" style="min-height: 240px; padding: 20px;">
+                        
+                        <div class="spec-chart-container">
+                          <div class="chart-y-axis">
+                            <span>10kL</span>
+                            <span>5kL</span>
+                            <span>0L</span>
+                          </div>
+                          <div class="chart-bars">
+                            <div class="chart-bar-col">
+                              <div class="chart-bar-fill" style="height: 60%;"></div>
+                              <span>Mon</span>
+                            </div>
+                            <div class="chart-bar-col">
+                              <div class="chart-bar-fill" style="height: 85%;"></div>
+                              <span>Tue</span>
+                            </div>
+                            <div class="chart-bar-col">
+                              <div class="chart-bar-fill" style="height: 40%;"></div>
+                              <span>Wed</span>
+                            </div>
+                            <div class="chart-bar-col">
+                              <div class="chart-bar-fill active" style="height: 95%;"></div>
+                              <span>Thu</span>
+                            </div>
+                            <div class="chart-bar-col">
+                              <div class="chart-bar-fill" style="height: 70%;"></div>
+                              <span>Fri</span>
+                            </div>
+                            <div class="chart-bar-col">
+                              <div class="chart-bar-fill" style="height: 50%;"></div>
+                              <span>Sat</span>
+                            </div>
+                            <div class="chart-bar-col">
+                              <div class="chart-bar-fill" style="height: 30%;"></div>
+                              <span>Sun</span>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                      <p class="component-spec-text">Premium grid analytics view. Active days highlight with gradient overlay shadows. Max columns fit all screen widths via Auto-Layout flex-grow.</p>
+                    </div>
+
+                    <!-- Device Card Grid Item -->
+                    <div class="component-example-item" data-spec="device-card">
+                      <h4>Multi-Pump Location Card</h4>
+                      <div class="ds-widget-preview flex-center" style="min-height: 240px; padding: 20px;">
+                        
+                        <!-- Device card -->
+                        <div class="device-card-mock">
+                          <div class="card-mock-header">
+                            <div>
+                              <h4>Parents House</h4>
+                              <span class="card-sub">Pump: Offline (Standby)</span>
+                            </div>
+                            <span class="mock-device-dot text-amber"></span>
+                          </div>
+                          <div class="card-mock-body">
+                            <div class="mock-stat">
+                              <span>Current Level</span>
+                              <strong>42% (Low)</strong>
+                            </div>
+                            <div class="mock-progress-bar">
+                              <div class="mock-progress-fill" style="width: 42%; background: linear-gradient(90deg, #F59E0B, #10B981);"></div>
+                            </div>
+                          </div>
+                          <div class="card-mock-footer">
+                            <span>Battery: 85%</span>
+                            <span>Mains: Disconnected</span>
+                          </div>
+                        </div>
+
+                      </div>
+                      <p class="component-spec-text">Standardized location grid items. Responsive color scaling depending on water levels (Green > 50%, Orange 20%-50%, Red < 20%).</p>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <div id="toast-stack" aria-live="polite"></div>
+
+  <div id="enable-push-banner" class="enable-push-banner">
+    <div class="enable-push-text">
+      <strong>Enable push notifications</strong>
+      <span>Get real phone alerts when the tank or pump state changes</span>
+    </div>
+    <button id="enable-push-btn" class="enable-push-btn">Enable</button>
+    <button id="dismiss-push-btn" class="dismiss-push-btn" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <script>
+/**
+ * AquaFill Smart Water Pump Controller Interface & Figma Prototype Simulator
+ * Logic and dynamic views implementation
+ */
+
+// ----------------------------------------------------
+// 1. Application Global State
+// ----------------------------------------------------
+const state = {
+  tankLevel: 72,       // percentage (0 - 100)
+  maxCapacity: 10000,  // liters
+  pumpStatus: 'stopped', // 'running' or 'stopped'
+  fillMode: 'auto',     // 'auto' or 'manual'
+  powerStatus: 'mains',  // 'mains', 'battery', or 'lost'
+  onlineStatus: 'online', // 'online' or 'offline'
+  dryRunFault: false,
+  noDevicesMode: false,
+  deviceList: [
+    { name: 'Home', level: 72, status: 'stopped', online: 'online', battery: 100, isMains: true },
+    { name: 'Parents House', level: 92, status: 'stopped', online: 'online', battery: 95, isMains: true },
+    { name: 'Farm', level: 18, status: 'stopped', online: 'online', battery: 85, isMains: false },
+    { name: 'Apartment', level: 50, status: 'running', online: 'online', battery: 98, isMains: true },
+    { name: 'Villa', level: 85, status: 'stopped', online: 'offline', battery: 20, isMains: false }
+  ],
+  notificationsList: [
+    { title: 'Pump Started Automatically', time: '10:15 AM', type: 'info', desc: 'Auto-fill triggered at 25% threshold.' },
+    { title: 'Pump Stopped Safely', time: '10:30 AM', type: 'success', desc: 'Tank filled to 95% maximum threshold.' },
+    { title: 'Power Restoration', time: '09:00 AM', type: 'info', desc: 'Mains power restored. Battery fully charging.' },
+    { title: 'Dry Run Protection Triggered', time: 'Yesterday', type: 'alert', desc: 'Pump halted automatically: dry run detected at Farm.' },
+    { title: 'Low Water Level Alert', time: 'Yesterday', type: 'warning', desc: 'Farm tank fell below critical 20% limit.' }
+  ],
+  activeTab: 'prototype', // figma workspace tabs: 'prototype', 'gallery', 'design-system'
+  currentSimScreen: 'home-idle', // active simulator screen view
+  canvasZoom: 1.0,
+  autoFillMin: 20,
+  autoFillMax: 95,
+  preFillNotify: true
+};
+
+// SVG Icons helper library for self-contained clean rendering
+const SVG_ICONS = {
+  home: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+  devices: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>`,
+  history: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20v-6M6 20V10M18 20V4"/></svg>`,
+  notifications: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+  settings: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+  lock: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+  plus: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  battery: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="11" x2="23" y2="13"/></svg>`,
+  power: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>`,
+  back: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`,
+  info: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
+  alert: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
+};
+
+// ----------------------------------------------------
+// 1b. Live Notification Engine
+// Fires a real OS-level push notification when the browser
+// supports & permits it (desktop Chrome/Firefox/Edge, Android
+// Chrome), and ALWAYS shows a matching in-app toast so the
+// demo works consistently on every device (including iOS
+// Safari, which doesn't support web push for regular pages).
+// ----------------------------------------------------
+const TOAST_ICONS = {
+  info: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
+  success: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>`,
+  warning: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+  alert: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`
+};
+
+let notifPermissionRequested = false;
+function ensureNotificationPermission() {
+  if (notifPermissionRequested) return;
+  notifPermissionRequested = true;
+  if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+    Notification.requestPermission().catch(() => {});
+  }
+}
+
+function pushNotification(title, message, type = 'info') {
+  // 0. Record into the in-app Activity Logs / Notification Timeline
+  state.notificationsList.unshift({
+    title: title,
+    time: 'Just now',
+    type: type,
+    desc: message
+  });
+  if (state.notificationsList.length > 30) {
+    state.notificationsList.length = 30;
+  }
+  if (state.currentSimScreen === 'notifications') {
+    renderActiveSimulatorScreen();
+  }
+
+  // 1. Real OS-level push notification, where supported & permitted
+  if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+    try {
+      new Notification(`AquaFill · ${title}`, {
+        body: message,
+        tag: 'aquafill-' + Date.now()
+      });
+    } catch (e) { /* some mobile browsers throw on direct construction */ }
+  }
+
+  // 2. In-app toast (always shown, so the demo is consistent everywhere)
+  const stack = document.getElementById('toast-stack');
+  if (!stack) return;
+
+  const toast = document.createElement('div');
+  toast.className = `push-toast type-${type}`;
+  const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  toast.innerHTML = `
+    <div class="push-toast-icon">${TOAST_ICONS[type] || TOAST_ICONS.info}</div>
+    <div class="push-toast-body">
+      <div class="push-toast-top">
+        <span class="push-toast-app">AquaFill</span>
+        <span class="push-toast-time">${time}</span>
+      </div>
+      <div class="push-toast-title">${title}</div>
+      <div class="push-toast-msg">${message}</div>
+    </div>
+    <button class="push-toast-close" aria-label="Dismiss">&times;</button>
+  `;
+
+  const remove = () => {
+    toast.classList.add('leaving');
+    setTimeout(() => toast.remove(), 300);
+  };
+  toast.querySelector('.push-toast-close').addEventListener('click', remove);
+  const autoDismiss = setTimeout(remove, 5000);
+  toast.addEventListener('mouseenter', () => clearTimeout(autoDismiss));
+
+  stack.appendChild(toast);
+  // Cap the stack so it doesn't flood the screen during rapid testing
+  while (stack.children.length > 4) {
+    stack.removeChild(stack.firstChild);
+  }
+}
+
+// ----------------------------------------------------
+// 2. Mobile View Layout Templates (29 Screens)
+// ----------------------------------------------------
+const SCREENS = {
+  // --- AUTH & ONBOARDING ---
+  'splash': {
+    title: '1. Splash Screen',
+    specs: 'Layout: Center Flex | Background: Sky-Blue Radial Gradient | Animation: Pulse logo, Slide bar',
+    render: () => `
+      <div class="splash-bg" onclick="navToSim('welcome')">
+        <div class="splash-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2.5">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </div>
+        <h1 class="splash-title">AquaFill</h1>
+        <p class="splash-tagline">"Smart Water. Smarter Living."</p>
+        <div class="splash-loader">
+          <div class="splash-loader-bar"></div>
+        </div>
+        <span style="font-size: 0.65rem; color: var(--color-slate-400); margin-top: 40px; font-weight:700;">TAP TO CONTINUE</span>
+      </div>
+    `
+  },
+  
+  'welcome': {
+    title: '2. Onboarding Welcome',
+    specs: 'Layout: Auto-Layout Vertical | Padding: 24px | Spacing: Space-Between | Dynamic Indicators',
+    render: () => `
+      <div class="splash-bg" style="justify-content: space-between; padding: 40px 24px 30px 24px;">
+        <div style="text-align: right; width: 100%;">
+          <button class="ds-btn ds-btn-ghost" style="padding: 6px 12px; font-size: 0.72rem;" onclick="navToSim('login')">Skip</button>
+        </div>
+        
+        <div style="text-align: center;">
+          <div style="width: 140px; height: 140px; background-color: var(--color-crystal-white); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px auto; box-shadow: var(--shadow-md); border: var(--border-glass);">
+            <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="var(--color-ocean-blue)" stroke-width="1.5">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+              <path d="M9 6h6M9 10h6"/>
+            </svg>
+          </div>
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--color-slate-900);">Total Pump Control</h2>
+          <p style="font-size: 0.85rem; color: var(--color-slate-500); margin-top: 8px; line-height: 1.5; padding: 0 10px;">Monitor water levels, track consumption analytics and automate pump cycles from anywhere in the world.</p>
+        </div>
+
+        <div style="width: 100%; text-align: center;">
+          <!-- Carousel Dots -->
+          <div style="display: flex; justify-content: center; gap: 8px; margin-bottom: 24px;">
+            <span style="width: 24px; height: 6px; background-color: var(--color-ocean-blue); border-radius: 3px;"></span>
+            <span style="width: 6px; height: 6px; background-color: var(--color-slate-300); border-radius: 50%;"></span>
+            <span style="width: 6px; height: 6px; background-color: var(--color-slate-300); border-radius: 50%;"></span>
+          </div>
+          <button class="ds-btn ds-btn-primary" style="width: 100%;" onclick="navToSim('login')">Get Started</button>
+        </div>
+      </div>
+    `
+  },
+
+  'login': {
+    title: '3. Login Screen',
+    specs: 'Layout: Flex Column | Fields: Email, Password | Remember Me Checkbox | Biometric Trigger Button',
+    render: () => `
+      <div class="phone-content" style="justify-content: center; height: 100%; padding-top: 60px;">
+        <div class="auth-title-block">
+          <div style="width: 48px; height: 48px; background-color: var(--color-sky-blue); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px auto;">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--color-ocean-blue)" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          </div>
+          <h2>Welcome back</h2>
+          <p>Login to manage your water systems</p>
+        </div>
+
+        <div class="form-group-container">
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <label class="ds-input-label">Email Address</label>
+            <input type="email" class="ds-input" value="homeowner@aquafill.com">
+          </div>
+          
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label class="ds-input-label">Password</label>
+              <a href="#" style="font-size: 0.75rem; color: var(--color-ocean-blue); font-weight: 700; text-decoration: none;" onclick="navToSim('forgot')">Forgot?</a>
+            </div>
+            <input type="password" class="ds-input" value="••••••••••••">
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin: 4px 0;">
+            <label class="ds-checkbox-wrapper">
+              <input type="checkbox" checked>
+              <span class="checkmark"></span>
+              Remember me
+            </label>
+            <button class="ds-btn ds-btn-ghost" style="padding: 6px; border: none; background: none; color: var(--color-ocean-blue);" title="Biometric Login" onclick="triggerBiometricMock()">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>
+            </button>
+          </div>
+
+          <button class="ds-btn ds-btn-primary" style="margin-top: 10px;" onclick="handleLoginSubmit()">Sign In</button>
+        </div>
+
+        <p style="font-size: 0.78rem; text-align: center; color: var(--color-slate-400); margin-top: 32px;">
+          Don't have an account? <a href="#" style="color: var(--color-ocean-blue); font-weight: 700; text-decoration: none;" onclick="navToSim('signup')">Create one</a>
+        </p>
+      </div>
+    `
+  },
+
+  'signup': {
+    title: '4. Create Account',
+    specs: 'Layout: Flex Column | Fields: Name, Email, Password | Submit Actions | Link back to login',
+    render: () => `
+      <div class="phone-content" style="justify-content: center; height: 100%; padding-top: 40px;">
+        <div class="auth-title-block" style="margin-bottom: 16px;">
+          <h2>Create Account</h2>
+          <p>Get started with AquaFill smart controls</p>
+        </div>
+
+        <div class="form-group-container">
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <label class="ds-input-label">Full Name</label>
+            <input type="text" class="ds-input" placeholder="John Doe">
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <label class="ds-input-label">Email Address</label>
+            <input type="email" class="ds-input" placeholder="name@domain.com">
+          </div>
+          
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <label class="ds-input-label">Password</label>
+            <input type="password" class="ds-input" placeholder="Create robust password">
+          </div>
+
+          <label class="ds-checkbox-wrapper" style="margin-top: 6px;">
+            <input type="checkbox">
+            <span class="checkmark"></span>
+            I agree to the <a href="#" style="color: var(--color-ocean-blue); font-weight: 700; text-decoration: none;">Terms of Service</a>
+          </label>
+
+          <button class="ds-btn ds-btn-primary" style="margin-top: 10px;" onclick="navToSim('otp')">Register</button>
+        </div>
+
+        <p style="font-size: 0.78rem; text-align: center; color: var(--color-slate-400); margin-top: 24px;">
+          Already have an account? <a href="#" style="color: var(--color-ocean-blue); font-weight: 700; text-decoration: none;" onclick="navToSim('login')">Sign In</a>
+        </p>
+      </div>
+    `
+  },
+
+  'forgot': {
+    title: '5. Forgot Password',
+    specs: 'Layout: Centered Flex | Direct field validation | Explanatory labels | Back button',
+    render: () => `
+      <div class="phone-header">
+        <button class="ds-btn ds-btn-ghost" style="padding: 8px; border: none; background: none;" onclick="navToSim('login')">
+          ${SVG_ICONS.back}
+        </button>
+        <span class="phone-header-title">Forgot Password</span>
+        <div style="width: 38px;"></div>
+      </div>
+      <div class="phone-content" style="justify-content: flex-start; padding-top: 40px;">
+        <div style="width: 70px; height: 70px; background-color: #FEF3C7; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px auto;">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="var(--color-soft-gold)" stroke-width="2"><path d="M12 22a10 10 0 1 0-10-10 10 10 0 0 0 10 10z"/><path d="M12 8v4M12 16h.01"/></svg>
+        </div>
+        <div style="text-align: center; margin-bottom: 24px;">
+          <h2 style="font-size: 1.35rem; font-weight: 800;">Reset your password</h2>
+          <p style="font-size: 0.85rem; color: var(--color-slate-500); margin-top: 8px; line-height: 1.4;">Enter your email below and we'll send you instructions to reset your account password.</p>
+        </div>
+
+        <div class="form-group-container" style="width: 100%;">
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <label class="ds-input-label">Email Address</label>
+            <input type="email" class="ds-input" placeholder="e.g. jdoe@gmail.com">
+          </div>
+          <button class="ds-btn ds-btn-primary" style="margin-top: 10px;" onclick="pushNotification('Reset Link Sent', 'Check your email for password reset instructions.', 'success'); navToSim('login')">Send Reset Link</button>
+        </div>
+      </div>
+    `
+  },
+
+  'otp': {
+    title: '6. OTP Verification',
+    specs: 'Layout: Stacked input controls | Numeric fields alignment | Grid layout Auto-Layout specs | Touch keypad representation',
+    render: () => `
+      <div class="phone-header">
+        <button class="ds-btn ds-btn-ghost" style="padding: 8px; border: none; background: none;" onclick="navToSim('signup')">
+          ${SVG_ICONS.back}
+        </button>
+        <span class="phone-header-title">OTP Verification</span>
+        <div style="width: 38px;"></div>
+      </div>
+      <div class="phone-content" style="justify-content: flex-start; padding-top: 20px;">
+        <div style="text-align: center; margin-bottom: 20px;">
+          <h2 style="font-size: 1.35rem; font-weight: 800;">Verify email address</h2>
+          <p style="font-size: 0.82rem; color: var(--color-slate-500); margin-top: 6px; line-height: 1.4;">We sent a 4-digit code to homeowner@aquafill.com. Please enter it below.</p>
+        </div>
+
+        <div class="otp-box-grid">
+          <input type="text" class="otp-input" value="4" maxlength="1">
+          <input type="text" class="otp-input" value="8" maxlength="1">
+          <input type="text" class="otp-input" value="2" maxlength="1">
+          <input type="text" class="otp-input" value="" placeholder="-" maxlength="1" autofocus>
+        </div>
+
+        <button class="ds-btn ds-btn-primary" style="width: 100%; margin-top: 10px;" onclick="navToSim('home-idle')">Verify & Proceed</button>
+
+        <p style="font-size: 0.78rem; text-align: center; color: var(--color-slate-400); margin-top: 24px;">
+          Didn't receive code? <a href="#" style="color: var(--color-ocean-blue); font-weight: 700; text-decoration: none;" onclick="pushNotification('Verification Code Sent', 'A new OTP has been sent to your device.', 'success')">Resend Code</a>
+        </p>
+
+        <!-- Simulated Numeric Keyboard -->
+        <div style="margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background-color: var(--color-slate-50); padding: 10px; border-radius: var(--radius-md); border: 1px solid var(--color-slate-200);">
+          <button onclick="typeOtpDigit('1')" style="border:none; background:white; padding:10px; font-weight:700; border-radius:6px; font-family:var(--font-headings);">1</button>
+          <button onclick="typeOtpDigit('2')" style="border:none; background:white; padding:10px; font-weight:700; border-radius:6px; font-family:var(--font-headings);">2</button>
+          <button onclick="typeOtpDigit('3')" style="border:none; background:white; padding:10px; font-weight:700; border-radius:6px; font-family:var(--font-headings);">3</button>
+          <button onclick="typeOtpDigit('4')" style="border:none; background:white; padding:10px; font-weight:700; border-radius:6px; font-family:var(--font-headings);">4</button>
+          <button onclick="typeOtpDigit('5')" style="border:none; background:white; padding:10px; font-weight:700; border-radius:6px; font-family:var(--font-headings);">5</button>
+          <button onclick="typeOtpDigit('6')" style="border:none; background:white; padding:10px; font-weight:700; border-radius:6px; font-family:var(--font-headings);">6</button>
+          <button onclick="typeOtpDigit('7')" style="border:none; background:white; padding:10px; font-weight:700; border-radius:6px; font-family:var(--font-headings);">7</button>
+          <button onclick="typeOtpDigit('8')" style="border:none; background:white; padding:10px; font-weight:700; border-radius:6px; font-family:var(--font-headings);">8</button>
+          <button onclick="typeOtpDigit('9')" style="border:none; background:white; padding:10px; font-weight:700; border-radius:6px; font-family:var(--font-headings);">9</button>
+          <button style="border:none; background:none; padding:10px; font-weight:700; border-radius:6px; font-family:var(--font-headings);"></button>
+          <button onclick="typeOtpDigit('0')" style="border:none; background:white; padding:10px; font-weight:700; border-radius:6px; font-family:var(--font-headings);">0</button>
+          <button onclick="typeOtpDigit(null)" style="border:none; background:none; padding:10px; font-weight:700; border-radius:6px; font-family:var(--font-headings);">&larr;</button>
+        </div>
+      </div>
+    `
+  },
+
+  // --- CORE DASHBOARDS ---
+  'home-idle': {
+    title: '7. Home - Pump Idle',
+    specs: 'Layout: Grid Cards & Animated Water Drop | Glassmorphism Dashboard | Quick Toggle manual actions',
+    render: (st) => renderHomeDashboard(st, 'stopped')
+  },
+
+  'home-running': {
+    title: '8. Home - Pump Running',
+    specs: 'Layout: Grid Cards & Active Flow Streaming | Water waves anim active | Stop Controls prominent',
+    render: (st) => renderHomeDashboard(st, 'running')
+  },
+
+  'devices': {
+    title: '9. Devices Grid',
+    specs: 'Layout: Grid Auto-Layout | 5 device objects (Home, Parents, Farm, Apartment, Villa) | Interactive selection triggers details views',
+    render: (st) => `
+      <div class="phone-header">
+        <span class="phone-header-title" style="font-size:1.35rem; font-weight:800;">My Locations</span>
+        <button class="ds-btn ds-btn-primary" style="padding: 6px 12px; font-size: 0.72rem; text-transform:none;" onclick="navToSim('pair-onboarding')">
+          ${SVG_ICONS.plus} Add Device
+        </button>
+      </div>
+      <div class="phone-content" style="padding-bottom: 72px;">
+        <p style="font-size:0.8rem; color:var(--color-slate-400); margin-top:-10px;">Monitor pump nodes across multiple residential and farm premises.</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          ${st.deviceList.map(dev => `
+            <div class="device-card-mock" onclick="navToSim('${dev.name === 'Farm' ? 'details-farm' : 'details-home'}')">
+              <div class="card-mock-header">
+                <div>
+                  <h4 style="font-size: 1rem; color: var(--color-slate-800);">${dev.name}</h4>
+                  <span class="card-sub">Pump: ${dev.status === 'running' ? 'Active Running' : 'Standby / Stopped'}</span>
+                </div>
+                <span class="mock-device-dot" style="background-color: ${dev.status === 'running' ? 'var(--color-fresh-green)' : 'var(--color-slate-300)'};"></span>
+              </div>
+              <div class="card-mock-body">
+                <div class="mock-stat">
+                  <span>Tank Level</span>
+                  <strong>${dev.name === 'Home' ? st.tankLevel : dev.level}%</strong>
+                </div>
+                <div class="mock-progress-bar">
+                  <div class="mock-progress-fill" style="width: ${dev.name === 'Home' ? st.tankLevel : dev.level}%; background: linear-gradient(90deg, ${dev.level < 30 ? 'var(--color-alert-red)' : 'var(--color-ocean-blue)'}, var(--color-aqua-blue));"></div>
+                </div>
+              </div>
+              <div class="card-mock-footer">
+                <span>Signal: Excellent Wi-Fi</span>
+                <span>Power: ${dev.isMains ? 'Mains 230V' : 'Battery Backup'}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      ${renderBottomNav('devices')}
+    `
+  },
+
+  'details-home': {
+    title: '10. Tank Details (Home)',
+    specs: 'Layout: Double-width Analytics | Water Consumption columns Chart | Fill history timeline log scroll',
+    render: (st) => `
+      <div class="phone-header">
+        <button class="ds-btn ds-btn-ghost" style="padding: 8px; border: none; background: none;" onclick="navToSim('home-idle')">
+          ${SVG_ICONS.back}
+        </button>
+        <span class="phone-header-title">Home Tank Details</span>
+        <div style="width:38px;"></div>
+      </div>
+      
+      <div class="phone-content" style="padding-bottom: 72px;">
+        <div class="glass-card" style="align-items: center; padding: 20px;">
+          <div class="spec-tank-outer" style="width: 120px; height: 160px; border-radius: 30px;">
+            <div class="spec-tank-level" style="height: ${st.tankLevel}%;">
+              <div class="spec-wave"></div>
+            </div>
+            <div class="spec-tank-content">
+              <span class="spec-tank-percent" style="font-size: 1.65rem;">${st.tankLevel}%</span>
+              <span class="spec-tank-liters" style="font-size: 0.55rem;">${Math.round(st.maxCapacity * st.tankLevel / 100)}L</span>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: 8px;">
+            <span class="ds-badge ds-badge-running">Pump Stopped</span>
+            <p style="font-size: 0.72rem; color: var(--color-slate-400); margin-top: 6px;">Capacity: 10,000 Litres</p>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <span class="glass-card-title">Water Usage Trends</span>
+          </div>
+          <!-- Trend Graph -->
+          <div class="spec-chart-container" style="height: 120px; margin-top: 10px;">
+            <div class="chart-bars">
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 40%;"></div><span>Mon</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 70%;"></div><span>Tue</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 55%;"></div><span>Wed</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill active" style="height: 80%;"></div><span>Thu</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 35%;"></div><span>Fri</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 45%;"></div><span>Sat</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 60%;"></div><span>Sun</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+          <div class="glass-card" style="padding: 12px;">
+            <span style="font-size: 0.65rem; color: var(--color-slate-400); font-weight:700;">CONSUMPTION TODAY</span>
+            <strong style="font-size: 1.1rem; color: var(--color-slate-800);">1,420 L</strong>
+          </div>
+          <div class="glass-card" style="padding: 12px;">
+            <span style="font-size: 0.65rem; color: var(--color-slate-400); font-weight:700;">THIS WEEK TOTAL</span>
+            <strong style="font-size: 1.1rem; color: var(--color-slate-800);">9,850 L</strong>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size: 0.9rem; margin-bottom: 10px;">Recent Refill Logs</h3>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; justify-content: space-between; background: white; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--color-slate-100);">
+              <span style="font-size: 0.78rem; font-weight:700;">Filled +4,500L</span>
+              <span style="font-size: 0.72rem; color: var(--color-slate-400);">Today, 10:15 AM</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; background: white; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--color-slate-100);">
+              <span style="font-size: 0.78rem; font-weight:700;">Filled +3,200L</span>
+              <span style="font-size: 0.72rem; color: var(--color-slate-400);">Yesterday, 8:40 AM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      ${renderBottomNav('home')}
+    `
+  },
+
+  'details-farm': {
+    title: '11. Tank Details (Farm - Low)',
+    specs: 'Layout: Low Level warnings | Red alert state thresholds | Critical level indication',
+    render: (st) => `
+      <div class="phone-header">
+        <button class="ds-btn ds-btn-ghost" style="padding: 8px; border: none; background: none;" onclick="navToSim('devices')">
+          ${SVG_ICONS.back}
+        </button>
+        <span class="phone-header-title">Farm Pump Details</span>
+        <div style="width:38px;"></div>
+      </div>
+      
+      <div class="phone-content" style="padding-bottom: 72px;">
+        <div class="glass-card" style="align-items: center; padding: 20px; border-color: var(--color-alert-red); background-color: #FEF2F2;">
+          <div class="spec-tank-outer" style="width: 120px; height: 160px; border-radius: 30px; border-color: var(--color-alert-red);">
+            <div class="spec-tank-level" style="height: 18%; background: linear-gradient(180deg, var(--color-alert-red) 0%, #B91C1C 100%);">
+              <div class="spec-wave"></div>
+            </div>
+            <div class="spec-tank-content">
+              <span class="spec-tank-percent" style="font-size: 1.65rem; color: var(--color-alert-red);">18%</span>
+              <span class="spec-tank-liters" style="font-size: 0.55rem; color: #7F1D1D;">1,800L / 10,000L</span>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: 12px;">
+            <span class="ds-badge ds-badge-alert" style="background-color: var(--color-alert-red); color: white;">CRITICAL LOW LEVEL</span>
+            <p style="font-size: 0.75rem; color: #7F1D1D; font-weight:700; margin-top: 8px;">Dry Run Protection is Active</p>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <span class="glass-card-title" style="color: var(--color-alert-red);">WARNING SYSTEM</span>
+          </div>
+          <p style="font-size: 0.78rem; color: var(--color-slate-600); line-height: 1.5;">The farm water level is critical. Standard pump refills are disabled automatically until the supply line is verified to prevent dry running motor damage.</p>
+          <button class="ds-btn ds-btn-primary" style="background: var(--color-alert-red); box-shadow:none;" onclick="navToSim('pump-manual')">Override & Fill (10m Limit)</button>
+        </div>
+
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <span class="glass-card-title">Controller Details</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:0.8rem;">
+            <div style="display:flex; justify-content:space-between;"><span>Power Mode</span><strong>Battery Backup (Solar Charged)</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>Battery Percent</span><strong>85%</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>Signal Strength</span><strong>LTE Gateway Connected</strong></div>
+          </div>
+        </div>
+      </div>
+      ${renderBottomNav('devices')}
+    `
+  },
+
+  'pump-manual': {
+    title: '12. Manual Pump Screen',
+    specs: 'Layout: Large pump hub vector illustration | Interactive timers | Runtime counts',
+    render: (st) => `
+      <div class="phone-header">
+        <button class="ds-btn ds-btn-ghost" style="padding: 8px; border: none; background: none;" onclick="navToSim('home-idle')">
+          ${SVG_ICONS.back}
+        </button>
+        <span class="phone-header-title">Pump Station Control</span>
+        <div style="width:38px;"></div>
+      </div>
+
+      <div class="phone-content" style="padding-bottom: 72px; align-items:center;">
+        <!-- Pump Vector Graphic -->
+        <div style="width: 160px; height: 160px; background-color: var(--color-sky-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 10px 0; border: var(--border-glass); box-shadow: var(--shadow-md); position:relative;">
+          <svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="var(--color-ocean-blue)" stroke-width="1.5" style="animation: ${st.pumpStatus === 'running' ? 'logo-ripple 1.5s infinite ease-in-out' : 'none'};">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          <span class="ds-badge ${st.pumpStatus === 'running' ? 'ds-badge-running' : 'ds-badge-stopped'}" style="position:absolute; bottom:-10px;">
+            <span class="badge-dot ${st.pumpStatus === 'running' ? 'animate-ping' : ''}"></span>
+            ${st.pumpStatus === 'running' ? 'Running' : 'Stopped'}
+          </span>
+        </div>
+
+        <div class="glass-card" style="width:100%; margin-top: 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--color-slate-100); padding-bottom:8px;">
+            <span style="font-size:0.75rem; color:var(--color-slate-400); font-weight:700;">PUMP SYSTEM STATS</span>
+            <span class="ds-badge ds-badge-auto">${st.fillMode === 'auto' ? 'Automatic Mode' : 'Manual Control'}</span>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; margin-top:8px;">
+            <div>
+              <span style="font-size:0.7rem; color:var(--color-slate-400); display:block;">Today's Runtime</span>
+              <strong style="font-size:1.1rem; color:var(--color-slate-800);">${st.pumpStatus === 'running' ? '1h 45m' : '1h 15m'}</strong>
+            </div>
+            <div>
+              <span style="font-size:0.7rem; color:var(--color-slate-400); display:block;">Electricity Cost</span>
+              <strong style="font-size:1.1rem; color:var(--color-slate-800);">${st.pumpStatus === 'running' ? 'Est: $0.48' : 'Est: $0.32'}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px; width:100%; margin-top:20px;">
+          ${st.pumpStatus === 'running' ? `
+            <button class="ds-btn ds-btn-accent" style="width:100%; py:14px;" onclick="setPumpStatus('stopped')">STOP PUMP MOTOR</button>
+          ` : `
+            <button class="ds-btn ds-btn-primary" style="width:100%; py:14px;" onclick="setPumpStatus('running')">START PUMP MOTOR</button>
+          `}
+          <button class="ds-btn ds-btn-ghost" style="width:100%; border-color:var(--color-alert-red); color:var(--color-alert-red);" onclick="pushNotification('Emergency Stop Initiated', 'Master controller relay cut. Pump forced offline.', 'alert'); setPumpStatus('stopped')">EMERGENCY STOP (SHUTDOWN)</button>
+        </div>
+      </div>
+      ${renderBottomNav('home')}
+    `
+  },
+
+  // --- ADVANCED FEATURES ---
+  'auto-fill': {
+    title: '13. Auto Fill Config',
+    specs: 'Layout: Double slider form layout | Numeric thresholds | Dynamic wait timing state toggle',
+    render: (st) => `
+      <div class="phone-header">
+        <button class="ds-btn ds-btn-ghost" style="padding: 8px; border: none; background: none;" onclick="navToSim('settings')">
+          ${SVG_ICONS.back}
+        </button>
+        <span class="phone-header-title">Auto Fill Settings</span>
+        <div style="width:38px;"></div>
+      </div>
+
+      <div class="phone-content" style="padding-bottom: 72px;">
+        <p style="font-size:0.8rem; color:var(--color-slate-400); margin-top:-10px;">Define automatic pump triggering logic based on high/low level thresholds.</p>
+
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <span class="glass-card-title">Min level (Start Filling)</span>
+            <strong style="color:var(--color-ocean-blue);">${st.autoFillMin}%</strong>
+          </div>
+          <input type="range" class="range-slider" min="10" max="50" step="5" value="${st.autoFillMin}" oninput="state.autoFillMin=this.value; document.getElementById('val-automin').innerText=this.value+'%'">
+          <div class="range-labels">
+            <span>10%</span>
+            <span id="val-automin" style="font-weight:700; color:var(--color-ocean-blue);">${st.autoFillMin}%</span>
+            <span>50%</span>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <span class="glass-card-title">Max level (Stop Filling)</span>
+            <strong style="color:var(--color-ocean-blue);">${st.autoFillMax}%</strong>
+          </div>
+          <input type="range" class="range-slider" min="80" max="100" step="5" value="${st.autoFillMax}" oninput="state.autoFillMax=this.value; document.getElementById('val-automax').innerText=this.value+'%'">
+          <div class="range-labels">
+            <span>80%</span>
+            <span id="val-automax" style="font-weight:700; color:var(--color-ocean-blue);">${st.autoFillMax}%</span>
+            <span>100%</span>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="switch-row" style="margin-bottom:0;">
+            <div>
+              <strong class="switch-title" style="font-weight:700;">Pre-Fill Notifications</strong>
+              <span class="switch-desc">Warn user 10 mins before automatically starting.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" ${st.preFillNotify ? 'checked' : ''} onchange="state.preFillNotify=this.checked">
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+
+        <div style="background-color:#F0FDF4; border:1px solid #BBF7D0; padding:12px; border-radius:8px; color:#166534; font-size:0.75rem; line-height:1.4; display:flex; gap:8px;">
+          ${SVG_ICONS.info}
+          <span>When Pre-Fill alert is sent, pump start is delayed for 10 mins allowing user override. If ignored, filling starts safely.</span>
+        </div>
+
+        <button class="ds-btn ds-btn-primary" style="margin-top:10px;" onclick="pushNotification('Settings Saved', 'Auto Fill thresholds updated successfully.', 'success'); navToSim('home-idle')">Apply Settings</button>
+      </div>
+      ${renderBottomNav('settings')}
+    `
+  },
+
+  'dry-run': {
+    title: '14. Dry Run Alert',
+    specs: 'Layout: Emergency Warning | Red highlight alerts | Pipe blockage diagnostics checklist | Dismiss options',
+    render: () => `
+      <div class="phone-content" style="justify-content: center; align-items: center; text-align: center; height:100%; padding-top:60px; background-color:#FEF2F2;">
+        <div style="width: 80px; height: 80px; background-color:#FEE2E2; border-radius: 50%; display:flex; align-items:center; justify-content:center; margin-bottom:24px; border:2px solid var(--color-alert-red);">
+          <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="var(--color-alert-red)" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
+        
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #991B1B;">Dry Run Fault Halted</h2>
+        <p style="font-size: 0.85rem; color: #7F1D1D; font-weight:700; margin-top: 4px;">Pump Stopped Safely to prevent damage</p>
+        
+        <p style="font-size: 0.8rem; color: var(--color-slate-500); line-height: 1.5; max-width: 280px; margin-top: 16px;">
+          The system detected the pump running but the water tank level failed to rise. This indicates a potential empty supply source or line blockage.
+        </p>
+
+        <div class="glass-card" style="width:100%; text-align:left; background:white; margin-top:20px; border-color:#FEE2E2;">
+          <h4 style="font-size:0.8rem; color:#991B1B; font-weight:800;">DIAGNOSTICS & SYSTEM STATUS:</h4>
+          <ul style="list-style:none; padding:0; margin:8px 0 0 0; font-size:0.78rem; display:flex; flex-direction:column; gap:6px; color:var(--color-slate-600);">
+            <li>❌ Water Level Increase Rate: 0.0 L/min</li>
+            <li>⚠️ Possible Source Tank: Empty / Dry</li>
+            <li>💡 Checked status of pump impeller: Safe</li>
+          </ul>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; width:100%; margin-top:24px;">
+          <button class="ds-btn ds-btn-primary" style="background-color: #991B1B; box-shadow:none;" onclick="clearDryRunMock()">Acknowledge & Clear</button>
+          <button class="ds-btn ds-btn-ghost" style="color: #7F1D1D; border-color:#FEE2E2;" onclick="pushNotification('Support Ticket Created', 'Remote diagnostics active. A technician will connect shortly.', 'info')">Request Remote Help</button>
+        </div>
+      </div>
+    `
+  },
+
+  'power-failure': {
+    title: '15. Power Failure / Offline',
+    specs: 'Layout: Alert State Template | Orange/Amber indicators | Battery backup stats | Offline mode warnings',
+    render: (st) => `
+      <div class="phone-content" style="justify-content: center; align-items: center; text-align: center; height:100%; padding-top:60px; background-color:#FFFBEB;">
+        <div style="width: 80px; height: 80px; background-color:#FEF3C7; border-radius: 50%; display:flex; align-items:center; justify-content:center; margin-bottom:24px; border:2px solid var(--color-soft-gold);">
+          ${SVG_ICONS.power}
+        </div>
+        
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #92400E;">Power Connection Lost</h2>
+        <p style="font-size: 0.85rem; color: #B45309; font-weight:700; margin-top: 4px;">Running on battery backup mode</p>
+        
+        <p style="font-size: 0.8rem; color: var(--color-slate-500); line-height: 1.5; max-width: 280px; margin-top: 16px;">
+          Main power to the pump controller box was cut. Level sensor is online using low-power battery mode.
+        </p>
+
+        <div class="glass-card" style="width:100%; text-align:left; background:white; margin-top:20px; border-color:#FEF3C7;">
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:6px;">
+            <span>Backup Battery</span>
+            <strong style="color:var(--color-fresh-green);">84% Remaining</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:6px;">
+            <span>Last Tank Level Read</span>
+            <strong>${st.tankLevel}% (${Math.round(st.maxCapacity * st.tankLevel / 100)}L)</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem;">
+            <span>Last Synced</span>
+            <span>Today, 10:32 AM</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; width:100%; margin-top:24px;">
+          <button class="ds-btn ds-btn-primary" style="background-color: #D97706; box-shadow:none;" onclick="clearPowerOutageMock()">Check connection status</button>
+          <button class="ds-btn ds-btn-ghost" style="color: #78350F; border-color:#FEF3C7;" onclick="navToSim('home-idle')">Dismiss to Home</button>
+        </div>
+      </div>
+    `
+  },
+
+  'notifications': {
+    title: '16. Notification Timeline',
+    specs: 'Layout: Timeline structure | Distinct icons for notifications | Filter toggles',
+    render: (st) => `
+      <div class="phone-header">
+        <span class="phone-header-title" style="font-size:1.35rem; font-weight:800;">Activity Logs</span>
+        <button class="ds-btn ds-btn-ghost" style="padding: 6px 10px; font-size: 0.72rem;" onclick="clearAllNotifications()">Clear All</button>
+      </div>
+      
+      <div class="phone-content" style="padding-bottom: 72px;">
+        <div class="timeline-list">
+          ${st.notificationsList.map(notif => `
+            <div class="timeline-item">
+              <div class="timeline-icon-cell" style="background-color: ${notif.type === 'alert' ? '#FEF2F2' : notif.type === 'warning' ? '#FFFBEB' : '#F0F9FF'}">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="${notif.type === 'alert' ? 'var(--color-alert-red)' : notif.type === 'warning' ? 'var(--color-soft-gold)' : 'var(--color-ocean-blue)'}" stroke-width="2.5">
+                  <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 14h.01M12 8v4"/>
+                </svg>
+              </div>
+              <div class="timeline-info-cell">
+                <div class="timeline-header-row">
+                  <span class="timeline-title">${notif.title}</span>
+                  <span class="timeline-time">${notif.time}</span>
+                </div>
+                <p class="timeline-body">${notif.desc}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      ${renderBottomNav('notifications')}
+    `
+  },
+
+  'history-daily': {
+    title: '17. Daily Analytics',
+    specs: 'Layout: List View with custom Badges | Hourly refill breakdowns | Water volumes and estimates',
+    render: (st) => renderHistoryAnalytics(st, 'daily')
+  },
+
+  'history-weekly': {
+    title: '18. Weekly Analytics',
+    specs: 'Layout: Charts columns | Active day highlights | Aggregated water totals',
+    render: (st) => renderHistoryAnalytics(st, 'weekly')
+  },
+
+  'history-monthly': {
+    title: '19. Monthly Analytics',
+    specs: 'Layout: Double-width charts | Cumulative trend lines | Energy conservation metrics',
+    render: (st) => renderHistoryAnalytics(st, 'monthly')
+  },
+
+  // --- PAIRING DEVICE WIZARD ---
+  'pair-onboarding': {
+    title: '20. Pair Onboarding',
+    specs: 'Layout: Large Illustration Onboarding | Onboarding instructions | Step indicator 1 of 5',
+    render: () => `
+      <div class="phone-header">
+        <button class="ds-btn ds-btn-ghost" style="padding: 8px; border: none; background: none;" onclick="navToSim('devices')">
+          ${SVG_ICONS.back}
+        </button>
+        <span class="phone-header-title">Connect New Device</span>
+        <div style="width: 38px;"></div>
+      </div>
+
+      <div class="phone-content" style="justify-content: space-between; height:100%; padding-bottom:30px;">
+        <div style="text-align: center; margin-top:20px;">
+          <div style="width: 130px; height: 130px; background-color:#F0F9FF; border-radius:32px; display:flex; align-items:center; justify-content:center; margin:0 auto 24px auto; box-shadow:var(--shadow-sm); border:var(--border-glass);">
+            <svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="var(--color-ocean-blue)" stroke-width="1.5">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+            </svg>
+          </div>
+          <h2>Select Connection Type</h2>
+          <p style="font-size:0.85rem; color:var(--color-slate-500); margin-top:6px; line-height:1.4;">Power on your AquaFill controller box. Confirm the indicator LED is flashing blue to begin pairing.</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px; width:100%;">
+          <button class="ds-btn ds-btn-primary" style="justify-content:space-between;" onclick="navToSim('pair-search')">
+            <span>Bluetooth Auto Pairing</span>
+            <span>&rarr;</span>
+          </button>
+          
+          <button class="ds-btn ds-btn-ghost" style="justify-content:space-between; border-color:var(--color-slate-200); text-transform:none;" onclick="navToSim('pair-wifi')">
+            <span>Wi-Fi Network Setup (Alternative)</span>
+            <span>&rarr;</span>
+          </button>
+          
+          <button class="ds-btn ds-btn-ghost" style="justify-content:space-between; border-color:var(--color-slate-200); text-transform:none;" onclick="navToSim('pair-qr')">
+            <span>Scan controller QR Code</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+    `
+  },
+
+  'pair-search': {
+    title: '21. Pair Search Bluetooth',
+    specs: 'Layout: Search spinner mockup | Pulse animations | Found item nodes list | Step indicator 2 of 5',
+    render: () => `
+      <div class="phone-header">
+        <button class="ds-btn ds-btn-ghost" style="padding: 8px; border: none; background: none;" onclick="navToSim('pair-onboarding')">
+          ${SVG_ICONS.back}
+        </button>
+        <span class="phone-header-title">Bluetooth Scan</span>
+        <div style="width: 38px;"></div>
+      </div>
+
+      <div class="phone-content" style="justify-content: space-between; height:100%; padding-bottom:30px;">
+        <div style="text-align: center; margin-top:20px;">
+          <!-- Spinning radar mockup -->
+          <div style="width: 140px; height: 140px; background-color:#F0F9FF; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 24px auto; border:2px dashed var(--color-ocean-blue); animation: logo-ripple 2s infinite ease-in-out;">
+            <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="var(--color-ocean-blue)" stroke-width="2">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <h2>Searching for pumps...</h2>
+          <p style="font-size:0.82rem; color:var(--color-slate-500); margin-top:4px;">Ensure pump controller is in pairing proximity</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; width:100%;">
+          <div style="display:flex; justify-content:space-between; align-items:center; background:white; border:1.5px solid var(--color-ocean-blue); padding:14px; border-radius:12px;" onclick="navToSim('pair-wifi')">
+            <div style="display:flex; gap:12px; align-items:center;">
+              <span class="badge-dot animate-ping" style="background-color:var(--color-ocean-blue); width:8px; height:8px;"></span>
+              <strong style="font-size:0.85rem;">AquaFill Pump Controller #845</strong>
+            </div>
+            <span style="font-size:0.75rem; color:var(--color-ocean-blue); font-weight:700;">CONNECT</span>
+          </div>
+          
+          <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.4); border:1px solid var(--color-slate-100); padding:14px; border-radius:12px; opacity:0.6;">
+            <div style="display:flex; gap:12px; align-items:center;">
+              <span class="badge-dot" style="background-color:var(--color-slate-300); width:8px; height:8px;"></span>
+              <strong style="font-size:0.85rem;">Smart Flow-Meter v1.2</strong>
+            </div>
+            <span style="font-size:0.72rem; color:var(--color-slate-400);">Locked</span>
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  'pair-wifi': {
+    title: '22. Pair Wi-Fi Login',
+    specs: 'Layout: Input forms | Wi-Fi SSID selector dropdown | Submit actions | Step indicator 3 of 5',
+    render: () => `
+      <div class="phone-header">
+        <button class="ds-btn ds-btn-ghost" style="padding: 8px; border: none; background: none;" onclick="navToSim('pair-search')">
+          ${SVG_ICONS.back}
+        </button>
+        <span class="phone-header-title">Wi-Fi Credentials</span>
+        <div style="width: 38px;"></div>
+      </div>
+
+      <div class="phone-content" style="justify-content: flex-start; padding-top:20px;">
+        <div style="text-align: center; margin-bottom:24px;">
+          <h2>Enter Wi-Fi Details</h2>
+          <p style="font-size:0.82rem; color:var(--color-slate-500); margin-top:4px;">The controller needs internet to connect with cloud services</p>
+        </div>
+
+        <div class="form-group-container" style="width:100%;">
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <label class="ds-input-label">Network Name (SSID)</label>
+            <select class="ds-input" style="-webkit-appearance:none; border-color:var(--color-slate-200);">
+              <option>WaterGate_Fiber_5G</option>
+              <option>AquaSafe_Guest</option>
+              <option>TP-Link_Home_2.4GHz</option>
+            </select>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <label class="ds-input-label">Wi-Fi Password</label>
+            <input type="password" class="ds-input" value="••••••••••••">
+          </div>
+
+          <button class="ds-btn ds-btn-primary" style="margin-top:16px;" onclick="navToSim('pair-qr')">Connect Controller</button>
+        </div>
+      </div>
+    `
+  },
+
+  'pair-qr': {
+    title: '23. Pair QR Code Scan',
+    specs: 'Layout: Camera Overlay mockup | Centered grid scanner guide | Manual entry alternatives | Step indicator 4 of 5',
+    render: () => `
+      <div class="phone-header">
+        <button class="ds-btn ds-btn-ghost" style="padding: 8px; border: none; background: none;" onclick="navToSim('pair-wifi')">
+          ${SVG_ICONS.back}
+        </button>
+        <span class="phone-header-title">Scan QR Code</span>
+        <div style="width: 38px;"></div>
+      </div>
+
+      <div class="phone-content" style="justify-content: space-between; height:100%; padding-bottom:30px;">
+        <div style="text-align: center; margin-top:10px;">
+          <h2>Scan Controller QR</h2>
+          <p style="font-size:0.82rem; color:var(--color-slate-500); margin-top:4px;">Align QR code on the side of your AquaFill physical hub</p>
+        </div>
+
+        <!-- Camera scanning grid mockup -->
+        <div style="width:240px; height:240px; border-radius:24px; border:2px solid var(--color-ocean-blue); margin: 0 auto; display:flex; align-items:center; justify-content:center; position:relative; background-color:#0F172A; overflow:hidden;" onclick="navToSim('pair-success')">
+          <div style="position:absolute; width:80%; height:80%; border:2px dashed rgba(255,255,255,0.4); border-radius:12px;"></div>
+          <!-- QR shape simulation -->
+          <svg viewBox="0 0 100 100" width="100" height="100" fill="white" style="opacity:0.85;">
+            <rect x="10" y="10" width="25" height="25"/>
+            <rect x="65" y="10" width="25" height="25"/>
+            <rect x="10" y="65" width="25" height="25"/>
+            <rect x="40" y="40" width="20" height="20"/>
+            <rect x="70" y="70" width="10" height="10"/>
+            <rect x="80" y="80" width="10" height="10"/>
+          </svg>
+          <div style="position:absolute; bottom:12px; background:rgba(0,102,255,0.8); color:white; font-size:0.65rem; padding:4px 10px; border-radius:var(--radius-full); font-weight:700; font-family:var(--font-headings);">TAP TO EMULATE SCAN</div>
+        </div>
+
+        <button class="ds-btn ds-btn-ghost" style="width:100%; border-color:var(--color-slate-200); text-transform:none;" onclick="navToSim('pair-success')">Enter Code Manually</button>
+      </div>
+    `
+  },
+
+  'pair-success': {
+    title: '24. Pair Success Animation',
+    specs: 'Layout: SVG path trigger success checks | Device nickname forms | Main redirects | Step indicator 5 of 5',
+    render: () => `
+      <div class="phone-content" style="justify-content: space-between; height:100%; padding-top:40px; padding-bottom:30px;">
+        <div style="text-align: center; margin-top:20px; display:flex; flex-direction:column; align-items:center;">
+          
+          <svg class="success-checkmark-svg" viewBox="0 0 98 98">
+            <circle cx="49" cy="49" r="46"/>
+            <path d="M28 50l14 14 28-28"/>
+          </svg>
+
+          <h2>Controller Paired!</h2>
+          <p style="font-size:0.82rem; color:var(--color-slate-500); margin-top:4px;">Node #845 connected with secure cloud auth</p>
+        </div>
+
+        <div style="width:100%;">
+          <div style="display:flex; flex-direction:column; gap:4px; margin-bottom:20px;">
+            <label class="ds-input-label">Device Nickname</label>
+            <input type="text" class="ds-input" value="Farm Pump Station">
+          </div>
+
+          <button class="ds-btn ds-btn-primary" style="width:100%;" onclick="addNewDeviceMock()">Go to Dashboard</button>
+        </div>
+      </div>
+    `
+  },
+
+  // --- EMPTY STATES ---
+  'empty-devices': {
+    title: '25. Empty State - No Devices',
+    specs: 'Layout: Clean Slate Template | Custom empty state illustrations | Call to action (Add Device)',
+    render: () => renderEmptyState('No active controllers', 'You have not added any pump locations to your account yet. Let\'s pair your first controller.', 'Pair Device', 'pair-onboarding')
+  },
+
+  'empty-notifications': {
+    title: '26. Empty State - No Notifications',
+    specs: 'Layout: Clean Inbox Template | Zero state warnings | Dashboard redirects',
+    render: () => renderEmptyState('All quiet on the water front', 'No critical alerts or runtime notifications have been triggered today.', 'View Settings', 'settings')
+  },
+
+  'empty-internet': {
+    title: '27. Empty State - No Internet',
+    specs: 'Layout: Network Disconnect Template | Connection retry loops | Fallback manual options',
+    render: () => renderEmptyState('Connection Lost', 'Unable to reach the AquaFill cloud services. Please check your internet connection.', 'Retry', 'home-idle')
+  },
+
+  'empty-water': {
+    title: '28. Empty State - No Water',
+    specs: 'Layout: Low Pressure warning | Critical plumbing diagnostics | Inlet checks',
+    render: () => renderEmptyState('No Water Source Inflow', 'The flow-meter detected zero intake pressure. Verify main city supply valve or well levels.', 'Check Diagnostics', 'dry-run')
+  },
+
+  'empty-history': {
+    title: '29. Empty State - No History',
+    specs: 'Layout: Blank Analytics Template | System status guides',
+    render: () => renderEmptyState('No historical data logs', 'Refill consumption patterns and pump runtimes will populate here once active.', 'Start Pump', 'pump-manual')
+  }
+};
+
+// ----------------------------------------------------
+// 3. UI Template Building Helpers
+// ----------------------------------------------------
+function renderHomeDashboard(st, status) {
+  const isRunning = (status === 'running');
+  const levelText = st.tankLevel < 30 ? 'Low' : st.tankLevel >= 95 ? 'Full' : 'Normal';
+  const colorBadgeClass = st.tankLevel < 30 ? 'badge-accent' : st.tankLevel >= 95 ? 'badge-success' : 'badge-primary';
+
+  return `
+    <!-- Top Dashboard Header -->
+    <div class="phone-header">
+      <div>
+        <span class="phone-header-subtitle">MAIN HOUSE CONTROLLER</span>
+        <h1 class="phone-header-title">AquaFill System</h1>
+      </div>
+      <span class="badge ${colorBadgeClass}">${levelText} Level</span>
+    </div>
+
+    <!-- Main scrollable content -->
+    <div class="phone-content" style="padding-bottom: 72px;">
+      
+      <!-- Animated Water Tank Widget -->
+      <div class="glass-card" style="align-items: center; padding: 20px;">
+        <div class="tank-spec-container">
+          <div class="spec-tank-outer">
+            <!-- Simulated Inflow Stream when pump is running -->
+            <div class="water-inflow-stream" style="display: ${isRunning ? 'block' : 'none'};"></div>
+            <div class="spec-tank-level" style="height: ${st.tankLevel}%;">
+              <div class="spec-wave"></div>
+            </div>
+            <div class="spec-tank-content">
+              <span class="spec-tank-percent">${st.tankLevel}%</span>
+              <span class="spec-tank-liters">${Math.round(st.maxCapacity * st.tankLevel / 100)}L / ${st.maxCapacity}L</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Live status indicators -->
+        <div style="display: flex; gap: 8px; margin-top: 10px;">
+          <span class="ds-badge ${isRunning ? 'ds-badge-running' : 'ds-badge-stopped'}">
+            <span class="badge-dot ${isRunning ? 'animate-ping' : ''}"></span>
+            Pump: ${isRunning ? 'Running' : 'Stopped'}
+          </span>
+          <span class="ds-badge ds-badge-auto">${st.fillMode === 'auto' ? 'Auto Mode' : 'Manual'}</span>
+        </div>
+      </div>
+
+      <!-- Quick controls grid -->
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+        ${isRunning ? `
+          <button class="ds-btn ds-btn-accent" style="font-size: 0.72rem; padding: 10px;" onclick="setPumpStatus('stopped')">Stop Pump</button>
+        ` : `
+          <button class="ds-btn ds-btn-primary" style="font-size: 0.72rem; padding: 10px;" onclick="setPumpStatus('running')">Start Pump</button>
+        `}
+        <button class="ds-btn ds-btn-ghost" style="font-size: 0.72rem; padding: 10px; border-color: var(--color-slate-300);" onclick="toggleFillMode()">
+          ${st.fillMode === 'auto' ? 'Manual Mode' : 'Auto Mode'}
+        </button>
+      </div>
+
+      <!-- Dashboard specs cards -->
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+        
+        <!-- Card 1: Source status -->
+        <div class="glass-card" style="padding: 12px; gap: 4px;">
+          <span class="glass-card-title">SOURCE WATER</span>
+          <strong class="glass-card-val" style="color: var(--color-fresh-green);">Available</strong>
+          <span class="glass-card-sub">Inlet pressure: OK</span>
+        </div>
+
+        <!-- Card 2: Power status -->
+        <div class="glass-card" style="padding: 12px; gap: 4px;">
+          <span class="glass-card-title">POWER STATUS</span>
+          <strong class="glass-card-val">Mains (230V)</strong>
+          <span class="glass-card-sub">Battery fully charged</span>
+        </div>
+
+        <!-- Card 3: Today runtime -->
+        <div class="glass-card" style="padding: 12px; gap: 4px;">
+          <span class="glass-card-title">RUNTIME TODAY</span>
+          <strong class="glass-card-val">${isRunning ? '1h 45m' : '1h 15m'}</strong>
+          <span class="glass-card-sub">3 refills completed</span>
+        </div>
+
+        <!-- Card 4: Water Usage -->
+        <div class="glass-card" style="padding: 12px; gap: 4px;">
+          <span class="glass-card-title">WATER USED TODAY</span>
+          <strong class="glass-card-val">1,420 L</strong>
+          <span class="glass-card-sub">Est: $1.20 water cost</span>
+        </div>
+
+      </div>
+
+      <!-- Footer schedule summary card -->
+      <div class="glass-card" style="padding: 14px; flex-direction:row; justify-content:space-between; align-items:center; border-left: 4px solid var(--color-ocean-blue);">
+        <div>
+          <strong style="font-size:0.8rem; display:block;">Next Scheduled Refill</strong>
+          <span style="font-size:0.72rem; color:var(--color-slate-500);">Auto trigger below 20% limit</span>
+        </div>
+        <span style="font-size:0.78rem; font-weight:700; color:var(--color-ocean-blue);">4:00 PM</span>
+      </div>
+
+    </div>
+    
+    <!-- Render phone navigation bar -->
+    ${renderBottomNav('home')}
+  `;
+}
+
+function renderHistoryAnalytics(st, activeHistTab) {
+  return `
+    <div class="phone-header">
+      <span class="phone-header-title" style="font-size:1.35rem; font-weight:800;">Analytics</span>
+      <div style="display:flex; background-color:var(--color-slate-100); padding:3px; border-radius:8px; gap:2px;">
+        <button style="border:none; padding:4px 8px; font-size:0.7rem; font-weight:700; border-radius:6px; background:${activeHistTab === 'daily' ? 'white' : 'none'}; color:${activeHistTab === 'daily' ? 'var(--color-ocean-blue)' : 'var(--color-slate-500)'};" onclick="navToSim('history-daily')">Day</button>
+        <button style="border:none; padding:4px 8px; font-size:0.7rem; font-weight:700; border-radius:6px; background:${activeHistTab === 'weekly' ? 'white' : 'none'}; color:${activeHistTab === 'weekly' ? 'var(--color-ocean-blue)' : 'var(--color-slate-500)'};" onclick="navToSim('history-weekly')">Week</button>
+        <button style="border:none; padding:4px 8px; font-size:0.7rem; font-weight:700; border-radius:6px; background:${activeHistTab === 'monthly' ? 'white' : 'none'}; color:${activeHistTab === 'monthly' ? 'var(--color-ocean-blue)' : 'var(--color-slate-500)'};" onclick="navToSim('history-monthly')">Month</button>
+      </div>
+    </div>
+
+    <div class="phone-content" style="padding-bottom: 72px;">
+      
+      <!-- Analytics chart area -->
+      <div class="glass-card" style="padding: 16px;">
+        <div class="glass-card-header">
+          <span class="glass-card-title">Water Volume Filled</span>
+          <strong style="font-size:0.9rem; color:var(--color-ocean-blue);">${activeHistTab === 'daily' ? 'Total: 1.4 kL' : activeHistTab === 'weekly' ? 'Total: 9.8 kL' : 'Total: 42.5 kL'}</strong>
+        </div>
+        
+        <div class="spec-chart-container" style="height:120px; margin-top:10px;">
+          <div class="chart-bars">
+            ${activeHistTab === 'daily' ? `
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 20%;"></div><span>08:00</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill active" style="height: 80%;"></div><span>10:00</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 10%;"></div><span>12:00</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 30%;"></div><span>14:00</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 15%;"></div><span>16:00</span></div>
+            ` : activeHistTab === 'weekly' ? `
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 40%;"></div><span>M</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 60%;"></div><span>T</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 85%;"></div><span>W</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill active" style="height: 95%;"></div><span>T</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 50%;"></div><span>F</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 35%;"></div><span>S</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 25%;"></div><span>S</span></div>
+            ` : `
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 70%;"></div><span>W1</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 85%;"></div><span>W2</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill active" style="height: 95%;"></div><span>W3</span></div>
+              <div class="chart-bar-col"><div class="chart-bar-fill" style="height: 60%;"></div><span>W4</span></div>
+            `}
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytical grids -->
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap:12px;">
+        <div class="glass-card" style="padding:12px; gap:4px;">
+          <span style="font-size:0.65rem; color:var(--color-slate-400); font-weight:700;">EST. ELECTRICITY</span>
+          <strong style="font-size:1.1rem; color:var(--color-slate-800);">${activeHistTab === 'daily' ? '$0.32' : activeHistTab === 'weekly' ? '$2.20' : '$8.45'}</strong>
+          <span style="font-size:0.65rem; color:var(--color-slate-400);">${activeHistTab === 'daily' ? '0.8 kWh used' : '5.5 kWh used'}</span>
+        </div>
+
+        <div class="glass-card" style="padding:12px; gap:4px;">
+          <span style="font-size:0.65rem; color:var(--color-slate-400); font-weight:700;">TOTAL REFILLS</span>
+          <strong style="font-size:1.1rem; color:var(--color-slate-800);">${activeHistTab === 'daily' ? '3 refuels' : activeHistTab === 'weekly' ? '21 refuels' : '84 refuels'}</strong>
+          <span style="font-size:0.65rem; color:var(--color-slate-400);">No Dry Run detected</span>
+        </div>
+      </div>
+
+      <div class="glass-card" style="padding:16px;">
+        <span class="glass-card-title">Analytics Summary</span>
+        <p style="font-size:0.78rem; color:var(--color-slate-500); line-height:1.4;">
+          Your average refill cycle is 35 minutes. Auto-mode thresholds saved 12% electricity cost compared to manual controls this period.
+        </p>
+      </div>
+
+    </div>
+    ${renderBottomNav('history')}
+  `;
+}
+
+function renderEmptyState(title, desc, btnText, targetScreen) {
+  return `
+    <div class="phone-content" style="justify-content: center; align-items: center; height:100%;">
+      <div class="empty-graphic-wrapper">
+        <div class="empty-icon-box">
+          <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="var(--color-ocean-blue)" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+        </div>
+        <h3>${title}</h3>
+        <p>${desc}</p>
+        <button class="ds-btn ds-btn-primary" style="font-size: 0.8rem; padding: 10px 20px;" onclick="navToSim('${targetScreen}')">${btnText}</button>
+      </div>
+    </div>
+    ${renderBottomNav('home')}
+  `;
+}
+
+// Global Nav bar generator
+function renderBottomNav(activeItem) {
+  return `
+    <div class="phone-bottom-nav">
+      <a href="#" class="nav-item ${activeItem === 'home' ? 'active' : ''}" onclick="navToSim('home-idle')">
+        ${SVG_ICONS.home}
+        <span>Home</span>
+      </a>
+      <a href="#" class="nav-item ${activeItem === 'devices' ? 'active' : ''}" onclick="navToSim('devices')">
+        ${SVG_ICONS.devices}
+        <span>Devices</span>
+      </a>
+      <a href="#" class="nav-item ${activeItem === 'history' ? 'active' : ''}" onclick="navToSim('history-daily')">
+        ${SVG_ICONS.history}
+        <span>History</span>
+      </a>
+      <a href="#" class="nav-item ${activeItem === 'notifications' ? 'active' : ''}" onclick="navToSim('notifications')">
+        ${SVG_ICONS.notifications}
+        <span>Activity</span>
+      </a>
+      <a href="#" class="nav-item ${activeItem === 'settings' ? 'active' : ''}" onclick="navToSim('settings')">
+        ${SVG_ICONS.settings}
+        <span>Settings</span>
+      </a>
+    </div>
+  `;
+}
+
+// Special Settings render template (required by Bottom Nav settings link)
+SCREENS['settings'] = {
+  title: 'Settings Screen',
+  specs: 'Layout: Vertical Stack List | Interactive toggle cells | Firmware trigger buttons',
+  render: () => `
+    <div class="phone-header">
+      <span class="phone-header-title" style="font-size:1.35rem; font-weight:800;">Settings</span>
+    </div>
+    <div class="phone-content" style="padding-bottom: 72px;">
+      
+      <!-- Option group 1 -->
+      <div class="glass-card" style="padding: 10px 0; gap: 0;">
+        <div style="padding:12px 16px; border-bottom:1px solid var(--color-slate-100); display:flex; justify-content:space-between; align-items:center;" onclick="navToSim('auto-fill')">
+          <span style="font-size:0.85rem; font-weight:600;">Auto-Fill Configuration</span>
+          <span style="color:var(--color-slate-400);">&rarr;</span>
+        </div>
+        <div style="padding:12px 16px; border-bottom:1px solid var(--color-slate-100); display:flex; justify-content:space-between; align-items:center;" onclick="navToSim('pair-onboarding')">
+          <span style="font-size:0.85rem; font-weight:600;">Wi-Fi Setup / Add Controller</span>
+          <span style="color:var(--color-slate-400);">&rarr;</span>
+        </div>
+        <div style="padding:12px 16px; display:flex; justify-content:space-between; align-items:center;" onclick="pushNotification('Preferences Updated', 'Notification triggers configured.', 'info')">
+          <span style="font-size:0.85rem; font-weight:600;">System Alert Notifications</span>
+          <span style="color:var(--color-slate-400);">&rarr;</span>
+        </div>
+      </div>
+
+      <!-- Demo Simulation (Mobile Testing Options) -->
+      <div class="glass-card" style="padding: 10px 0; gap: 0; border-color: rgba(0, 102, 255, 0.2); background: rgba(224, 242, 254, 0.3);">
+        <div style="padding:6px 16px 10px 16px; border-bottom:1px solid var(--color-slate-100);">
+          <span style="font-size:0.68rem; color:var(--color-ocean-blue); font-weight:800; text-transform:uppercase; letter-spacing:0.5px;">Mobile Demo Simulation</span>
+        </div>
+        <div style="padding:12px 16px; border-bottom:1px solid var(--color-slate-100); display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="triggerDryRunMobile()">
+          <span style="font-size:0.85rem; font-weight:600; color:var(--color-alert-red);">Simulate Dry Run Fault</span>
+          <span style="font-size:0.72rem; color:var(--color-alert-red); font-weight:700;">Trigger &rarr;</span>
+        </div>
+        <div style="padding:12px 16px; border-bottom:1px solid var(--color-slate-100); display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="triggerPowerLossMobile()">
+          <span style="font-size:0.85rem; font-weight:600; color:var(--color-soft-gold);">Simulate Power Failure</span>
+          <span style="font-size:0.72rem; color:var(--color-soft-gold); font-weight:700;">Trigger &rarr;</span>
+        </div>
+        <div style="padding:12px 16px; display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="triggerNoInternetMobile()">
+          <span style="font-size:0.85rem; font-weight:600; color:var(--color-slate-600);">Simulate Disconnect Mode</span>
+          <span style="font-size:0.72rem; color:var(--color-slate-400); font-weight:700;">Trigger &rarr;</span>
+        </div>
+      </div>
+
+      <!-- Option group 2 -->
+      <div class="glass-card" style="padding: 10px 0; gap: 0;">
+        <div style="padding:12px 16px; border-bottom:1px solid var(--color-slate-100); display:flex; justify-content:space-between; align-items:center;" onclick="pushNotification('Firmware Check', 'Your device is up-to-date (v2.4.1).', 'success')">
+          <div style="display:flex; flex-direction:column;">
+            <span style="font-size:0.85rem; font-weight:600;">Controller Firmware Update</span>
+            <span style="font-size:0.7rem; color:var(--color-slate-400);">Current version: v2.4.1 (Stable)</span>
+          </div>
+          <span style="color:var(--color-slate-400);">&rarr;</span>
+        </div>
+        <div style="padding:12px 16px; display:flex; justify-content:space-between; align-items:center;" onclick="pushNotification('Battery Diagnostics', 'System battery health: Excellent (98%).', 'success')">
+          <div style="display:flex; flex-direction:column;">
+            <span style="font-size:0.85rem; font-weight:600;">Backup Battery Health</span>
+            <span style="font-size:0.7rem; color:var(--color-slate-400);">Diagnostics: Excellent</span>
+          </div>
+          <span style="color:var(--color-slate-400);">&rarr;</span>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button class="ds-btn ds-btn-ghost" style="width:100%;" onclick="navToSim('login')">Log Out Account</button>
+        <span style="font-size:0.68rem; color:var(--color-slate-400); margin-top:8px; display:block;">AquaFill App v1.0.0 (Build 412)</span>
+      </div>
+
+    </div>
+    ${renderBottomNav('settings')}
+  `
+};
+
+// ----------------------------------------------------
+// 4. Interactive Simulation Control Action Toggles
+// ----------------------------------------------------
+function setPumpStatus(status) {
+  const changed = state.pumpStatus !== status;
+  state.pumpStatus = status;
+
+  if (changed) {
+    if (status === 'running') {
+      pushNotification('Pump Started', 'Pump is now filling the tank.', 'success');
+    } else {
+      pushNotification('Pump Stopped', 'Pump has been switched off.', 'info');
+    }
+  }
+  
+  // Force screen switch context if in dashboard home screen
+  if (state.currentSimScreen === 'home-idle' || state.currentSimScreen === 'home-running') {
+    state.currentSimScreen = (status === 'running') ? 'home-running' : 'home-idle';
+    document.getElementById('quick-screen-select').value = state.currentSimScreen;
+  }
+  
+  // Sync Controls indicators
+  const btnStart = document.getElementById('ctrl-pump-start');
+  const btnStop = document.getElementById('ctrl-pump-stop');
+  if (status === 'running') {
+    btnStart.classList.add('active');
+    btnStop.classList.remove('active');
+    // Start automated filling task simulation
+    startWaterLevelTick();
+  } else {
+    btnStart.classList.remove('active');
+    btnStop.classList.add('active');
+    stopWaterLevelTick();
+  }
+
+  // Update simulator screen viewport
+  renderActiveSimulatorScreen();
+}
+
+function toggleFillMode() {
+  state.fillMode = (state.fillMode === 'auto') ? 'manual' : 'auto';
+  pushNotification(
+    'Fill Mode Changed',
+    state.fillMode === 'auto' ? 'Auto Fill mode is now active.' : 'Manual control mode is now active.',
+    'info'
+  );
+  
+  const btnAuto = document.getElementById('ctrl-mode-auto');
+  const btnMan = document.getElementById('ctrl-mode-manual');
+  if (state.fillMode === 'auto') {
+    btnAuto.classList.add('active');
+    btnMan.classList.remove('active');
+  } else {
+    btnAuto.classList.remove('active');
+    btnMan.classList.add('active');
+  }
+  
+  renderActiveSimulatorScreen();
+}
+
+let levelInterval = null;
+function startWaterLevelTick() {
+  stopWaterLevelTick(); // prevent duplicate running intervals
+  levelInterval = setInterval(() => {
+    if (state.pumpStatus === 'running' && state.tankLevel < 100) {
+      state.tankLevel += 1;
+      
+      // Sync Range controls & values
+      document.getElementById('slider-tank-level').value = state.tankLevel;
+      document.getElementById('val-tank-level').innerText = state.tankLevel + '%';
+      
+      // Safety Cap auto shutdown trigger
+      if (state.tankLevel >= state.autoFillMax && state.fillMode === 'auto') {
+        pushNotification('Tank Full', `Reached ${state.autoFillMax}% threshold — pump shutting down safely.`, 'success');
+        setPumpStatus('stopped');
+      } else {
+        renderActiveSimulatorScreen();
+      }
+    }
+  }, 1200);
+}
+
+function stopWaterLevelTick() {
+  if (levelInterval) {
+    clearInterval(levelInterval);
+    levelInterval = null;
+  }
+}
+
+// Clears the live Activity Logs / Notification Timeline
+function clearAllNotifications() {
+  state.notificationsList = [];
+  pushNotification('Feed Cleared', 'All notifications have been cleared.', 'info');
+}
+
+// OTP keypad helper - fills/backspaces the on-screen OTP boxes
+function typeOtpDigit(digit) {
+  const boxes = document.querySelectorAll('.otp-input');
+  if (!boxes.length) return;
+  if (digit === null) {
+    // Backspace: clear the last filled box
+    for (let i = boxes.length - 1; i >= 0; i--) {
+      if (boxes[i].value) { boxes[i].value = ''; break; }
+    }
+    return;
+  }
+  for (let i = 0; i < boxes.length; i++) {
+    if (!boxes[i].value) {
+      boxes[i].value = digit;
+      if (i === boxes.length - 1) {
+        pushNotification('Code Verified', 'OTP accepted. Signing you in...', 'success');
+      }
+      break;
+    }
+  }
+}
+
+// Login verification shortcut
+function handleLoginSubmit() {
+  if (state.noDevicesMode) {
+    state.currentSimScreen = 'empty-devices';
+  } else {
+    state.currentSimScreen = 'home-idle';
+  }
+  document.getElementById('quick-screen-select').value = state.currentSimScreen;
+  renderActiveSimulatorScreen();
+}
+
+// Pairing additions helper
+function addNewDeviceMock() {
+  state.deviceList.push({
+    name: 'Farm Pump Station',
+    level: 70,
+    status: 'stopped',
+    online: 'online',
+    battery: 100,
+    isMains: true
+  });
+  pushNotification('Device Added', 'Farm Pump Station is now connected to your account.', 'success');
+  state.currentSimScreen = 'devices';
+  document.getElementById('quick-screen-select').value = state.currentSimScreen;
+  renderActiveSimulatorScreen();
+}
+
+// Biometric login trigger bypass
+function triggerBiometricMock() {
+  pushNotification('Biometric Scan', 'Fingerprint / Face ID verified successfully.', 'success');
+  handleLoginSubmit();
+}
+
+// Alarm / Outage triggers clear actions
+function clearDryRunMock() {
+  state.dryRunFault = false;
+  const triggerEl = document.getElementById('trigger-dry-run');
+  if (triggerEl) triggerEl.checked = false;
+  state.currentSimScreen = 'home-idle';
+  const selectEl = document.getElementById('quick-screen-select');
+  if (selectEl) selectEl.value = 'home-idle';
+  renderActiveSimulatorScreen();
+}
+
+function clearPowerOutageMock() {
+  state.powerStatus = 'mains';
+  const triggerEl = document.getElementById('trigger-power-loss');
+  if (triggerEl) triggerEl.checked = false;
+  state.currentSimScreen = 'home-idle';
+  const selectEl = document.getElementById('quick-screen-select');
+  if (selectEl) selectEl.value = 'home-idle';
+  renderActiveSimulatorScreen();
+}
+
+// Native Mobile Trigger Functions
+function triggerDryRunMobile() {
+  state.dryRunFault = true;
+  setPumpStatus('stopped');
+  state.currentSimScreen = 'dry-run';
+  renderActiveSimulatorScreen();
+}
+
+function triggerPowerLossMobile() {
+  state.powerStatus = 'lost';
+  state.currentSimScreen = 'power-failure';
+  renderActiveSimulatorScreen();
+}
+
+function triggerNoInternetMobile() {
+  state.onlineStatus = 'offline';
+  state.currentSimScreen = 'empty-internet';
+  renderActiveSimulatorScreen();
+}
+
+// ----------------------------------------------------
+// 5. Active Screen Renderer & Navigation Router
+// ----------------------------------------------------
+function renderActiveSimulatorScreen() {
+  const container = document.getElementById('simulator-screen-container');
+  if (!container) return;
+
+  const currentScreenId = state.currentSimScreen;
+  const screenObj = SCREENS[currentScreenId];
+  
+  if (screenObj) {
+    container.innerHTML = screenObj.render(state);
+    
+    // Sync header dropdown selector selection
+    document.getElementById('quick-screen-select').value = currentScreenId;
+
+    // Populate inspect values in the left side specs-box
+    populateInspectorSpecs(screenObj, currentScreenId);
+  }
+}
+
+function navToSim(screenId) {
+  state.currentSimScreen = screenId;
+  renderActiveSimulatorScreen();
+}
+
+// ----------------------------------------------------
+// 6. Figma Inspector Specs Engine
+// ----------------------------------------------------
+function populateInspectorSpecs(screenObj, screenId) {
+  const inspector = document.getElementById('inspector-properties');
+  if (!inspector) return;
+
+  inspector.innerHTML = `
+    <div class="inspector-header">Screen: ${screenObj.title}</div>
+    <div class="spec-property-row">
+      <span class="spec-prop-label">Viewport Size</span>
+      <span class="spec-prop-value">360 x 740 px</span>
+    </div>
+    <div class="spec-property-row">
+      <span class="spec-prop-label">Grid Layout</span>
+      <span class="spec-prop-value">Auto-Layout Flex</span>
+    </div>
+    <div class="spec-property-row">
+      <span class="spec-prop-label">Design Rules</span>
+      <span class="spec-prop-value">${screenObj.specs}</span>
+    </div>
+    <div class="spec-property-row">
+      <span class="spec-prop-label">CSS Theme Class</span>
+      <span class="spec-prop-value">.bright-cinematic</span>
+    </div>
+    
+    <div class="spec-header" style="font-weight:700; margin-top:10px; font-size:0.75rem; color:var(--color-slate-400);">CSS VARIABLES DEFINED:</div>
+    <div class="spec-code-block">background-color: var(--color-crystal-white);
+border-radius: var(--radius-lg);
+box-shadow: var(--shadow-glass);
+font-family: var(--font-body);</div>
+  `;
+}
+
+// ----------------------------------------------------
+// 7. Figma Screens Canvas Mode Builder (Gallery Grid)
+// ----------------------------------------------------
+function renderCanvasScreenGalleryGrid() {
+  const container = document.getElementById('gallery-canvas-container');
+  if (!container) return;
+
+  container.innerHTML = ''; // clear initial content
+
+  // Generate grid cards for all 29 screens
+  Object.keys(SCREENS).forEach(screenKey => {
+    const screen = SCREENS[screenKey];
+    
+    const cardElement = document.createElement('div');
+    cardElement.className = 'canvas-screen-card';
+    
+    cardElement.innerHTML = `
+      <div class="canvas-screen-title">
+        <strong>${screen.title}</strong>
+        <span>Auto-Layout</span>
+      </div>
+      <div class="canvas-screen-frame" id="canvas-frame-${screenKey}">
+        <!-- Inner HTML template populated separately to prevent double-scroll collision -->
+      </div>
+    `;
+    
+    container.appendChild(cardElement);
+
+    // Render screen inside the grid frame mock
+    const frameInner = document.getElementById(`canvas-frame-${screenKey}`);
+    if (frameInner) {
+      frameInner.innerHTML = screen.render(state);
+      
+      // Bind inspection overlay highlight click handlers
+      frameInner.addEventListener('click', (e) => {
+        // Clear selection across all frames
+        document.querySelectorAll('.canvas-screen-frame').forEach(f => f.classList.remove('selected'));
+        frameInner.classList.add('selected');
+        
+        // Populate inspector specs list
+        populateInspectorSpecs(screen, screenKey);
+      });
+    }
+  });
+}
+
+// ----------------------------------------------------
+// 8. View Navigation Tab Handler
+// ----------------------------------------------------
+function initTabNavigation() {
+  const navLinks = document.querySelectorAll('.nav-links a');
+  
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      
+      // Clear active states
+      navLinks.forEach(l => l.classList.remove('active'));
+      document.querySelectorAll('.canvas-tab-content').forEach(t => t.classList.remove('active'));
+      
+      // Set active selection
+      link.classList.add('active');
+      const tabId = link.getAttribute('data-tab');
+      state.activeTab = tabId;
+      
+      const tabContent = document.getElementById(`tab-${tabId}`);
+      if (tabContent) {
+        tabContent.classList.add('active');
+      }
+
+      // Re-trigger layout specific canvas render ticks
+      if (tabId === 'gallery') {
+        renderCanvasScreenGalleryGrid();
+      }
+    });
+  });
+}
+
+// ----------------------------------------------------
+// 9. Initializer and DOM binding listener
+// ----------------------------------------------------
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Setup Tab Router
+  initTabNavigation();
+
+  // 2. Initial render active screen
+  renderActiveSimulatorScreen();
+
+  // 2b. Real push notification permission must be requested from a genuine
+  // tap (see #enable-push-btn below) - mobile browsers silently ignore
+  // permission requests fired automatically on page load.
+
+  // 3. Bind Selector select jump menu
+  const quickSelect = document.getElementById('quick-screen-select');
+  if (quickSelect) {
+    quickSelect.addEventListener('change', (e) => {
+      state.currentSimScreen = e.target.value;
+      renderActiveSimulatorScreen();
+    });
+  }
+
+  // 4. Bind control panel level range slider
+  const slider = document.getElementById('slider-tank-level');
+  if (slider) {
+    let lowWaterAlertSent = false;
+    slider.addEventListener('input', (e) => {
+      ensureNotificationPermission();
+      const val = parseInt(e.target.value);
+      const prevVal = state.tankLevel;
+      state.tankLevel = val;
+      document.getElementById('val-tank-level').innerText = val + '%';
+      
+      // Dynamic device updates
+      state.deviceList[0].level = val; 
+
+      // Low water crossing (falling below 20%)
+      if (val <= state.autoFillMin && prevVal > state.autoFillMin && !lowWaterAlertSent) {
+        pushNotification('Low Water Level', `Tank dropped to ${val}% — below the ${state.autoFillMin}% threshold.`, 'warning');
+        lowWaterAlertSent = true;
+      } else if (val > state.autoFillMin) {
+        lowWaterAlertSent = false;
+      }
+
+      renderActiveSimulatorScreen();
+    });
+  }
+
+  // 5. Bind control panel pump stop / start toggle buttons
+  const btnStart = document.getElementById('ctrl-pump-start');
+  const btnStop = document.getElementById('ctrl-pump-stop');
+  if (btnStart) {
+    btnStart.addEventListener('click', () => setPumpStatus('running'));
+  }
+  if (btnStop) {
+    btnStop.addEventListener('click', () => setPumpStatus('stopped'));
+  }
+
+  // 6. Bind filling mode controls
+  const btnAuto = document.getElementById('ctrl-mode-auto');
+  const btnMan = document.getElementById('ctrl-mode-manual');
+  if (btnAuto) {
+    btnAuto.addEventListener('click', () => toggleFillMode());
+  }
+  if (btnMan) {
+    btnMan.addEventListener('click', () => toggleFillMode());
+  }
+
+  // 7. Bind alert fault triggers
+  const dryRunCheck = document.getElementById('trigger-dry-run');
+  if (dryRunCheck) {
+    dryRunCheck.addEventListener('change', (e) => {
+      ensureNotificationPermission();
+      state.dryRunFault = e.target.checked;
+      if (e.target.checked) {
+        state.currentSimScreen = 'dry-run';
+        pushNotification('Dry Run Protection Triggered', 'Pump halted automatically: no water detected.', 'alert');
+        setPumpStatus('stopped'); // shutdown pump safety relay
+      } else {
+        state.currentSimScreen = 'home-idle';
+        pushNotification('Dry Run Cleared', 'Water flow restored. Pump is ready.', 'success');
+      }
+      renderActiveSimulatorScreen();
+    });
+  }
+
+  const powerCheck = document.getElementById('trigger-power-loss');
+  if (powerCheck) {
+    powerCheck.addEventListener('change', (e) => {
+      ensureNotificationPermission();
+      if (e.target.checked) {
+        state.powerStatus = 'lost';
+        state.currentSimScreen = 'power-failure';
+        pushNotification('Power Failure Detected', 'Mains power lost. Switched to battery backup.', 'alert');
+      } else {
+        state.powerStatus = 'mains';
+        state.currentSimScreen = 'home-idle';
+        pushNotification('Power Restored', 'Mains power is back. Battery is recharging.', 'success');
+      }
+      renderActiveSimulatorScreen();
+    });
+  }
+
+  const internetCheck = document.getElementById('trigger-no-internet');
+  if (internetCheck) {
+    internetCheck.addEventListener('change', (e) => {
+      ensureNotificationPermission();
+      if (e.target.checked) {
+        state.onlineStatus = 'offline';
+        state.currentSimScreen = 'empty-internet';
+        pushNotification('Device Offline', 'Lost connection to the AquaFill controller.', 'warning');
+      } else {
+        state.onlineStatus = 'online';
+        state.currentSimScreen = 'home-idle';
+        pushNotification('Back Online', 'Connection to the AquaFill controller restored.', 'success');
+      }
+      renderActiveSimulatorScreen();
+    });
+  }
+
+  const noDevicesCheck = document.getElementById('trigger-no-devices');
+  if (noDevicesCheck) {
+    noDevicesCheck.addEventListener('change', (e) => {
+      state.noDevicesMode = e.target.checked;
+      if (e.target.checked) {
+        state.currentSimScreen = 'empty-devices';
+      } else {
+        state.currentSimScreen = 'home-idle';
+      }
+      renderActiveSimulatorScreen();
+    });
+  }
+
+  // 8. Bind Zoom adjustments on Figma Screen Gallery
+  const zoomIn = document.getElementById('btn-zoom-in');
+  const zoomOut = document.getElementById('btn-zoom-out');
+  const zoomReset = document.getElementById('btn-zoom-reset');
+  const zoomIndicator = document.querySelector('.canvas-zoom-indicator');
+  const canvasContainer = document.getElementById('gallery-canvas-container');
+
+  if (zoomIn && zoomOut && zoomReset && canvasContainer) {
+    zoomIn.addEventListener('click', () => {
+      if (state.canvasZoom < 1.8) {
+        state.canvasZoom += 0.15;
+        applyZoom();
+      }
+    });
+    
+    zoomOut.addEventListener('click', () => {
+      if (state.canvasZoom > 0.4) {
+        state.canvasZoom -= 0.15;
+        applyZoom();
+      }
+    });
+
+    zoomReset.addEventListener('click', () => {
+      state.canvasZoom = 1.0;
+      applyZoom();
+    });
+
+    function applyZoom() {
+      const percentage = Math.round(state.canvasZoom * 100);
+      zoomIndicator.innerText = `Zoom: ${percentage}%`;
+      canvasContainer.style.transform = `scale(${state.canvasZoom})`;
+    }
+  }
+
+  // 9. Brand theme light/cinematic adjustment toggle
+  const themeToggle = document.getElementById('btn-theme-toggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('cinematic-mode');
+    });
+  }
+
+  // 10. Inspect Code toggle - clean demo view by default, dev specs on demand
+  const inspectToggle = document.getElementById('btn-inspect-mode');
+  const workspace = document.querySelector('.figma-workspace');
+  if (inspectToggle && workspace) {
+    inspectToggle.addEventListener('click', () => {
+      workspace.classList.toggle('inspect-active');
+      inspectToggle.classList.toggle('active');
+    });
+  }
+
+  // 11. Mobile controls drawer (Simulator Controls become a bottom sheet on phones)
+  const mobileFab = document.getElementById('mobile-controls-fab');
+  const mobileBackdrop = document.getElementById('mobile-controls-backdrop');
+  const controlsPanel = document.querySelector('.simulator-controls');
+  function openMobileControls() {
+    controlsPanel.classList.add('mobile-open');
+    mobileBackdrop.classList.add('open');
+  }
+  function closeMobileControls() {
+    controlsPanel.classList.remove('mobile-open');
+    mobileBackdrop.classList.remove('open');
+  }
+  if (mobileFab && mobileBackdrop && controlsPanel) {
+    mobileFab.addEventListener('click', openMobileControls);
+    mobileBackdrop.addEventListener('click', closeMobileControls);
+  }
+
+  // 12. Enable Push Notifications banner - real permission prompt on real tap
+  const pushBanner = document.getElementById('enable-push-banner');
+  const enablePushBtn = document.getElementById('enable-push-btn');
+  const dismissPushBtn = document.getElementById('dismiss-push-btn');
+
+  if (pushBanner && typeof Notification !== 'undefined' && Notification.permission === 'default') {
+    pushBanner.classList.add('visible');
+  }
+
+  if (enablePushBtn) {
+    enablePushBtn.addEventListener('click', () => {
+      if (typeof Notification === 'undefined') {
+        pushBanner.classList.remove('visible');
+        return;
+      }
+      Notification.requestPermission().then((result) => {
+        pushBanner.classList.remove('visible');
+        if (result === 'granted') {
+          pushNotification('Push Notifications Enabled', 'You\'ll now get real phone alerts for tank and pump changes.', 'success');
+        } else {
+          pushNotification('Notifications Blocked', 'In-app alerts will still show, but not as phone push notifications.', 'warning');
+        }
+      });
+    });
+  }
+
+  if (dismissPushBtn) {
+    dismissPushBtn.addEventListener('click', () => {
+      pushBanner.classList.remove('visible');
+    });
+  }
+});
+
+</script>
+</body>
+</html>
